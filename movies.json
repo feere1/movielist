@@ -2,6 +2,33 @@
  {
   "filmweb": "",
   "type": "movie",
+  "tmdbId": 3175,
+  "title": "Barry Lyndon",
+  "year": 1975,
+  "genres": [
+   "Dramat",
+   "Historyczny"
+  ],
+  "desc": "Barry Lyndon (Ryan O'Neal) był irlandzkim młodzieńcem bez perspektyw, który wkradł się w szeregi osiemnastowiecznej angielskiej arystokracji. Jak mu się to udało? Po prostu - robił, co w jego mocy: był bawidamkiem, zawadiaką, włóczęgą, żołnierzem w wojnie siedmioletniej, rozpustnikiem, szpiegiem i szulerem karcianym. Bohater klasycznej powieści Williama Makepeace'a Thackeraya, którą przeniósł na ekran Stanley Kubrick, nie cofnął się przed niczym, byle osiągnąć upragniony cel.",
+  "poster": "https://image.tmdb.org/t/p/w185/gZFoY1aL5x7AlfCbLPp3ysAmHt6.jpg",
+  "tmdb": 7.998,
+  "cast": [
+   "Ryan O'Neal",
+   "Marisa Berenson",
+   "Patrick Magee",
+   "Hardy Krüger",
+   "Steven Berkoff"
+  ],
+  "directors": [
+   "Stanley Kubrick"
+  ],
+  "id": "17975458739591kpt",
+  "list": "watch",
+  "added": 1797545873959
+ },
+ {
+  "filmweb": "",
+  "type": "movie",
   "tmdbId": 9008,
   "title": "Informator",
   "year": 1999,
