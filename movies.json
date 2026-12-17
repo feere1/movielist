@@ -2,6 +2,32 @@
  {
   "filmweb": "",
   "type": "movie",
+  "tmdbId": 31587,
+  "title": "Strach na wróble",
+  "year": 1973,
+  "genres": [
+   "Dramat"
+  ],
+  "desc": "Były przestępca Max (Gene Hackman) i młodszy od niego Lion (Al Pacino), kiedyś żołnierz marynarki wojennej, wyruszają z Kalifornii na wschód kraju. Pierwszy odłożył sporą sumę pieniędzy i chce otworzyć myjnię samochodową w Pittsburghu, drugi pragnie wrócić do porzuconej przez siebie żony, z którą ma dziecko. Ich chęć stabilizacji wynika ze zmęczenia rzeczywistością, nieustannego poszukiwania przygód. W czasie wędrówki - pieszo, autostopem i pociągami towarowymi - spotykają najprzeróżniejszych ludzi, zaś między nimi rodzi się przyjaźń. W międzyczasie trafiają też do więzienia.",
+  "poster": "https://image.tmdb.org/t/p/w185/o4UnsbZ39uOXRMTwDhlFYckF9df.jpg",
+  "tmdb": 7.039,
+  "cast": [
+   "Gene Hackman",
+   "Al Pacino",
+   "Dorothy Tristan",
+   "Ann Wedgeworth",
+   "Richard Lynch"
+  ],
+  "directors": [
+   "Jerry Schatzberg"
+  ],
+  "id": "1797545906265sjvj",
+  "list": "watch",
+  "added": 1797545906265
+ },
+ {
+  "filmweb": "",
+  "type": "movie",
   "tmdbId": 416906,
   "title": "Gra pozorów",
   "year": 2016,
