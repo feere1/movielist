@@ -1,6 +1,33 @@
 [
  {
   "filmweb": "",
+  "type": "tv",
+  "tmdbId": 157065,
+  "title": "Zagłada domu Usherów",
+  "year": 2023,
+  "genres": [
+   "Tajemnica",
+   "Dramat"
+  ],
+  "desc": "Aby zabezpieczyć swoją fortunę i przyszłość, dwójka rodzeństwa buduje dynastię, która rozpada się, gdy jej spadkobiercy zaczynają ginąć w tajemniczych okolicznościach.",
+  "poster": "https://image.tmdb.org/t/p/w185/jGvTuPyOwa6FOQlKrA4yLIozHXI.jpg",
+  "tmdb": 7.55,
+  "cast": [
+   "Carla Gugino",
+   "Bruce Greenwood",
+   "Mary McDonnell",
+   "Henry Thomas",
+   "Kate Siegel"
+  ],
+  "directors": [
+   "Mike Flanagan"
+  ],
+  "id": "1797551743437iqzy",
+  "list": "watch",
+  "added": 1797551743437
+ },
+ {
+  "filmweb": "",
   "type": "movie",
   "tmdbId": 31587,
   "title": "Strach na wróble",
