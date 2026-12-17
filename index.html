@@ -199,12 +199,12 @@ async function bulk(text,type){
   save();
   alert('Import finished. '+(miss.length?'Not found, add these by hand:\n'+miss.join('\n'):'Every title was matched.'));
 }
-const top=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,10)};
+const topN=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,10)};
 const chart=(t,rows)=>`<h3 class="sh">${t}</h3>`+(rows.length?rows.map(([k,v])=>`<div class="bar2"><span title="${esc(k)}">${esc(k)}</span><i style="width:${v/rows[0][1]*100}%"></i><b>${v}</b></div>`).join(''):'<p class="empty">Not enough data yet.</p>');
 function stats(){
   const r=movies.filter(m=>m.list==='rec');
   $('#stats').innerHTML=`<p class="meta" style="margin-top:20px">Based on your ${r.length} recommended titles (${r.filter(m=>(m.type||'movie')==='movie').length} movies, ${r.filter(m=>m.type==='tv').length} series).</p>`
-    +chart('Favourite genres',top(r.flatMap(m=>m.genres)))+chart('Most liked actors',top(r.flatMap(m=>m.cast||[])))+chart('Most liked directors and creators',top(r.flatMap(m=>m.directors||[])));
+    +chart('Favourite genres',topN(r.flatMap(m=>m.genres)))+chart('Most liked actors',topN(r.flatMap(m=>m.cast||[])))+chart('Most liked directors and creators',topN(r.flatMap(m=>m.directors||[])));
 }
 function pdf(){
   const r=movies.filter(m=>m.list==='rec');
