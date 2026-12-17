@@ -59,15 +59,26 @@ dialog label{display:grid;gap:4px;font-size:.85rem;color:var(--mute)}
 .btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 footer{margin-top:40px;color:var(--mute);font-size:.78rem}
 @media(max-width:620px){.row{grid-template-columns:72px 1fr}.row img,.noimg{width:72px}.acts{grid-column:1/-1;flex-direction:row}.acts button{flex:1}}
+#nav{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+#nav button{font:600 .95rem Unbounded,system-ui,sans-serif;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 20px;color:var(--mute)}
+#nav button.on{background:var(--red);border-color:var(--red);color:var(--onacc)}
+.sh{margin:28px 0 8px;font-size:1rem}
+.bar2{display:grid;grid-template-columns:minmax(90px,210px) 1fr 28px;gap:10px;align-items:center;font-size:.85rem;margin:6px 0}
+.bar2 i{display:block;height:12px;border-radius:6px;background:var(--red)}
+.bar2 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pdf{display:none}
+@media print{body.printing{background:#fff;color:#000}body.printing .wrap>:not(#pdf){display:none!important}body.printing #pdf{display:block;columns:2;font-size:11px}#pdf h1,#pdf h2{column-span:all}#pdf li{break-inside:avoid}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <h1>Movie List</h1>
-  <div class="btns"><span class="own meta" id="st"></span><button class="ghost own" id="addManual">Add manually</button><button class="ghost" id="openSet">Settings</button></div>
+  <div class="btns"><span class="own meta" id="st"></span><button class="ghost own" id="addManual">Add manually</button><button class="ghost" id="pdfBtn">Download PDF</button><button class="ghost" id="openSet">Settings</button></div>
 </header>
 
+<nav id="nav"><button data-view="movie" class="on">Filmy</button><button data-view="tv">Seriale</button><button data-view="stats">Statystyki</button></nav>
+<div id="browse">
 <div class="bar own">
   <input id="q" type="search" placeholder="Search a movie to add (Polish or English title)" aria-label="Search a movie to add">
   <button class="main" id="go">Search</button>
@@ -90,6 +101,8 @@ footer{margin-top:40px;color:var(--mute);font-size:.78rem}
 </div>
 
 <ul id="list"></ul>
+</div>
+<div id="stats" hidden></div><div id="pdf"></div>
 <footer>This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
 </div>
 
@@ -117,6 +130,7 @@ footer{margin-top:40px;color:var(--mute);font-size:.78rem}
   <div class="own" style="display:grid;gap:10px">
     <label>TMDB API key (free, needed for search)<input id="key" autocomplete="off" placeholder="Paste your v3 API key"></label>
     <div class="btns"><button class="ghost" id="saveKey">Save key</button><button class="ghost" id="exp">Download backup</button><label class="ghost" style="cursor:pointer">Restore backup<input id="imp" type="file" accept=".json" hidden></label><button class="ghost" id="logout">Log out</button></div>
+    <div class="btns"><button class="ghost" id="seedM">Import my starter movies</button><button class="ghost" id="seedS">Import my starter series</button></div>
   </div>
   <div class="btns"><button class="ghost" data-close>Close</button></div>
 </div></dialog>
@@ -126,7 +140,7 @@ const G={28:'Action',12:'Adventure',16:'Animation',35:'Comedy',80:'Crime',99:'Do
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let movies=[],key=store.get('tmdbKey',''),token=store.get('token',''),repo=store.get('repo',guessRepo()),owner=false,sha='',tab='rec',genre='',found=[],timer,busy=false,again=false;
+let movies=[],key=store.get('tmdbKey',''),token=store.get('token',''),repo=store.get('repo',guessRepo()),owner=false,sha='',tab='rec',view='movie',genre='',found=[],timer,busy=false,again=false;
 const st=t=>{$('#st').textContent=t};
 function guessRepo(){const h=location.hostname,p=location.pathname.split('/')[1]||'';return h.endsWith('github.io')?h.split('.')[0]+'/'+(p&&!p.includes('.')?p:h):''}
 const enc=s=>{let r='';new TextEncoder().encode(s).forEach(c=>r+=String.fromCharCode(c));return btoa(r)};
@@ -152,22 +166,210 @@ async function load(){
   render();
 }
 
+async function tmdb(path,q=''){
+  const r=await fetch(`https://api.themoviedb.org/3${path}?api_key=${encodeURIComponent(key)}&language=pl-PL${q}`);
+  if(!r.ok)throw new Error(r.status===401?'TMDB rejected the key. Check it in Settings.':'TMDB error '+r.status);
+  return r.json();
+}
+async function build(id,type){
+  const d=await tmdb(`/${type}/${id}`,'&append_to_response=credits'),c=d.credits||{};
+  return{tmdbId:id,type,title:d.title||d.name,year:+(d.release_date||d.first_air_date||'').slice(0,4)||0,genres:(d.genres||[]).map(g=>g.name),desc:d.overview||'',poster:d.poster_path?'https://image.tmdb.org/t/p/w185'+d.poster_path:'',tmdb:d.vote_average||0,cast:(c.cast||[]).slice(0,5).map(a=>a.name),directors:type==='tv'?(d.created_by||[]).map(a=>a.name):(c.crew||[]).filter(a=>a.job==='Director').map(a=>a.name)};
+}
+function parse(l){
+  let y='';
+  l=l.replace(/\(([^)]*)\)/g,(_,t)=>{const m=t.match(/\b(?:18|19|20)\d\d\b/);if(m)y=m[0];return''}).replace(/\s+-\s+.*$/,'').trim();
+  const m=l.match(/\s((?:18|19|20)\d\d)$/);if(m){y=m[1];l=l.slice(0,m.index)}
+  return{q:l.trim(),y};
+}
+async function bulk(text,type){
+  if(!key){alert('Add your TMDB key in Settings first.');return}
+  $('#settings').close();
+  const lines=text.split('\n').map(x=>x.trim()).filter(Boolean),miss=[],t0=Date.now();
+  for(let i=0;i<lines.length;i++){
+    st(`Importing ${i+1}/${lines.length}…`);
+    const{q,y}=parse(lines[i]),yp=type==='tv'?'&first_air_date_year=':'&year=';
+    try{
+      let hit=(await tmdb('/search/'+type,'&query='+encodeURIComponent(q)+(y?yp+y:''))).results[0];
+      if(!hit&&y)hit=(await tmdb('/search/'+type,'&query='+encodeURIComponent(q))).results[0];
+      if(!hit){miss.push(lines[i]);continue}
+      if(movies.some(x=>x.tmdbId===hit.id&&(x.type||'movie')===type))continue;
+      movies.push({...await build(hit.id,type),filmweb:'',id:t0+'-'+i,list:'rec',added:t0-i});
+    }catch(e){if(/key/.test(e.message)){alert(e.message);return}miss.push(lines[i])}
+  }
+  save();
+  alert('Import finished. '+(miss.length?'Not found, add these by hand:\n'+miss.join('\n'):'Every title was matched.'));
+}
+const top=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,10)};
+const chart=(t,rows)=>`<h3 class="sh">${t}</h3>`+(rows.length?rows.map(([k,v])=>`<div class="bar2"><span title="${esc(k)}">${esc(k)}</span><i style="width:${v/rows[0][1]*100}%"></i><b>${v}</b></div>`).join(''):'<p class="empty">Not enough data yet.</p>');
+function stats(){
+  const r=movies.filter(m=>m.list==='rec');
+  $('#stats').innerHTML=`<p class="meta" style="margin-top:20px">Based on your ${r.length} recommended titles (${r.filter(m=>(m.type||'movie')==='movie').length} movies, ${r.filter(m=>m.type==='tv').length} series).</p>`
+    +chart('Favourite genres',top(r.flatMap(m=>m.genres)))+chart('Most liked actors',top(r.flatMap(m=>m.cast||[])))+chart('Most liked directors and creators',top(r.flatMap(m=>m.directors||[])));
+}
+function pdf(){
+  const r=movies.filter(m=>m.list==='rec');
+  const sec=(t,ty)=>{const L=r.filter(m=>(m.type||'movie')===ty).sort((a,b)=>a.title.localeCompare(b.title));return L.length?`<h2>${t} (${L.length})</h2><ol>${L.map(m=>`<li><b>${esc(m.title)}</b> ${m.year?'('+m.year+') ':''}${esc(m.genres.join(', '))}${m.tmdb?' · TMDB '+m.tmdb.toFixed(1):''}${m.filmweb?' · Filmweb '+esc(m.filmweb):''}</li>`).join('')}</ol>`:''};
+  $('#pdf').innerHTML='<h1>Recommended</h1>'+sec('Movies','movie')+sec('Series','tv');
+  document.body.classList.add('printing');window.print();document.body.classList.remove('printing');
+}
+const SEED={movie:`Skazani na Shawshank
+Zielona mila
+Ojciec chrzestny
+Dwunastu gniewnych ludzi
+Forrest Gump
+Lot nad kukułczym gniazdem
+Pulp Fiction
+Siedem
+Fight club
+Joker
+Piękny umysł
+Django
+Milczenie owiec
+Hannibal 2001
+Czerwony smok 2002
+Scarface
+Wyspa tajemnic
+Leon zawodowiec
+Good Will Hunting 1997
+The Dark Knight 2008
+Parasite 2019
+Heat 1995
+Psycho 1960
+Wściekłe psy
+Mechaniczna pomarańcza
+The Sixth Sense 1999
+The Shining 1980
+Efekt motyla
+The Usual Suspects 1995
+No Country for Old Men
+American Psycho
+Taksówkarz 1976
+Zodiak
+Człowiek pogryzł psa 1992
+Funny games
+Przylądek strachu
+Nightcrawler 2014
+Musimy porozmawiać o Kevinie
+Teksańska masakra piłą mechaniczną
+Cure
+The Holy Mountain 1973
+Big Lebowski
+V jak vendetta
+Matrix
+Nienawistna ósemka
+Ringu
+Między słowami
+Nędzne psy
+Mefisto
+Łowca jeleni
+The Machinist
+Himizu
+When the Wind Blows
+2001: A Space Odyssey
+Aguirre, the Wrath of God
+Fitzcarraldo
+Burden of Dreams
+Rescue Dawn
+Flesh + Blood
+Krótki film o miłości 1988
+Threads 1984
+Krótki film o zabijaniu 1987
+Perfect Days
+Seven Samurai 1954
+Amator 1979
+It's a Wonderful Life 1946
+Megan is missing
+Flow 2024
+Spirited Away
+Memoir of a Snail
+Black Swan
+Popiół i diament
+Kanał
+The Zone of Interest 2023
+Jacob's Ladder
+Człowiek z żelaza 1981
+Bez znieczulenia 1978
+Ziemia obiecana 1974
+Primal Fear
+Memento
+A Different Man 2024
+The New York Ripper 1982
+Hardcore Henry
+The Straight Story
+Blue velvet
+Mulholland Drive
+Identity 2003
+The Others 2001
+Symetria
+Lost highway 1997
+The house that Jack built
+Happiness
+Znaki życia 1968
+Stroszek
+In the Edges: The 'Grizzly Man' Session
+The Brutalist
+Dogville
+Bękarty wojny
+Once upon a time in America
+Fahrenheit 451 1966
+Once Upon a Time... in Hollywood
+Project Hail Mary
+Citizen Kane
+There Will Be Blood
+One battle after another
+Opętanie 1981
+Crash 1996
+Full metal jacket
+The executioner's song
+The fighter 2010
+End of watch 2012
+Prisoners 2013
+Buffalo '66
+Train Dreams
+La haine 1995
+Stalker 1979
+City of god
+Pulse 2001
+Dr. Strangelove
+Nocturnal Animals
+Blade Runner 1982
+Her 2013
+Doubt 2008
+Collateral 2004
+Snatch 2000
+Lock, Stock and Two Smoking Barrels 1998
+The Talented Mr. Ripley 1999`,tv:`Mr. Robot
+Breaking Bad
+Peaky Blinders
+Rick and Morty
+Trailer Park Boys
+BoJack Horseman
+Brickleberry
+Dr. House
+Black Mirror
+Czarnobyl 2019
+Sharp Objects 2018`};
 function save(){render();if(owner)queue()}
 
 function row(m){
   const img=m.poster?`<img src="${esc(m.poster)}" alt="" loading="lazy">`:`<div class="noimg">${esc((m.title||'?')[0])}</div>`;
   const fw=owner?`<button class="mk" data-act="fw">${m.filmweb?'Filmweb '+esc(m.filmweb):'+ Filmweb mark'}</button>`:m.filmweb?`<span class="mk">Filmweb ${esc(m.filmweb)}</span>`:'';
   return `<li class="row" data-id="${m.id}">${img}<div class="info"><h3>${esc(m.title)} <small>${m.year||''}</small></h3>
-  <div class="meta">${esc(m.genres.join(', '))}</div><p>${esc(m.desc)}</p>
+  <div class="meta">${esc(m.genres.join(', '))}</div>${m.directors?.length?`<div class="meta">${esc(m.directors.join(', '))} · ${esc((m.cast||[]).slice(0,3).join(', '))}</div>`:''}<p>${esc(m.desc)}</p>
   <div class="marks">${m.tmdb?`<span class="mk">TMDB ${m.tmdb.toFixed(1)}</span>`:''}${fw}
   <a href="https://www.filmweb.pl/search?q=${encodeURIComponent(m.title)}" target="_blank" rel="noopener">Open on Filmweb</a></div></div>
   <div class="acts own"><button class="main" data-act="move">${m.list==='watch'?'Watched &amp; recommend':'Back to watchlist'}</button><button class="ghost" data-act="del">Remove</button></div></li>`;
 }
 
 function render(){
-  const inTab=movies.filter(m=>m.list===tab);
-  $('#cw').textContent=movies.filter(m=>m.list==='watch').length;
-  $('#cr').textContent=movies.filter(m=>m.list==='rec').length;
+  const T=m=>(m.type||'movie')===view;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+  $('#browse').hidden=view==='stats';$('#stats').hidden=view!=='stats';
+  if(view==='stats'){stats();return}
+  $('#q').placeholder=view==='tv'?'Search a series to add':'Search a movie to add (Polish or English title)';
+  const inTab=movies.filter(m=>m.list===tab&&T(m));
+  $('#cw').textContent=movies.filter(m=>m.list==='watch'&&T(m)).length;
+  $('#cr').textContent=movies.filter(m=>m.list==='rec'&&T(m)).length;
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   const gs=[...new Set(inTab.flatMap(m=>m.genres))].sort();
   if(genre&&!gs.includes(genre))genre='';
@@ -180,8 +382,8 @@ function render(){
 }
 
 function addMovie(m,list){
-  if(m.tmdbId&&movies.some(x=>x.tmdbId===m.tmdbId)){alert('That movie is already on one of your lists.');return}
-  movies.unshift({filmweb:'',...m,id:Date.now()+Math.random().toString(36).slice(2,6),list,added:Date.now()});
+  if(m.tmdbId&&movies.some(x=>x.tmdbId===m.tmdbId&&(x.type||'movie')===(m.type||'movie'))){alert('That movie is already on one of your lists.');return}
+  movies.unshift({filmweb:'',type:view==='tv'?'tv':'movie',...m,id:Date.now()+Math.random().toString(36).slice(2,6),list,added:Date.now()});
   save();
 }
 
@@ -191,9 +393,7 @@ async function search(){
   if(!key){box.innerHTML='<p class="empty">Add your free TMDB key in Settings to search. You can still add movies manually.</p>';return}
   box.innerHTML='<p class="empty">Searching…</p>';
   try{
-    const r=await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${encodeURIComponent(key)}&language=pl-PL&query=${encodeURIComponent(q)}`);
-    if(!r.ok)throw new Error(r.status===401?'TMDB rejected the key. Check it in Settings.':'Search failed (error '+r.status+').');
-    found=(await r.json()).results.slice(0,8).map(x=>({tmdbId:x.id,title:x.title,year:+(x.release_date||'').slice(0,4)||0,genres:(x.genre_ids||[]).map(i=>G[i]).filter(Boolean),desc:x.overview||'',poster:x.poster_path?'https://image.tmdb.org/t/p/w185'+x.poster_path:'',tmdb:x.vote_average||0}));
+    found=(await tmdb('/search/'+view,'&query='+encodeURIComponent(q))).results.slice(0,8).map(x=>({tmdbId:x.id,title:x.title||x.name,year:+(x.release_date||x.first_air_date||'').slice(0,4)||0,poster:x.poster_path?'https://image.tmdb.org/t/p/w185'+x.poster_path:''}));
     box.innerHTML=found.length?found.map((m,i)=>`<div class="res">${m.poster?`<img src="${esc(m.poster)}" alt="">`:'<div class="noimg" style="aspect-ratio:2/3"></div>'}
       <div class="t">${esc(m.title)} <small>${m.year||''}</small></div>
       <button class="ghost" data-add="${i}" data-list="watch">+ Watchlist</button><button class="ghost" data-add="${i}" data-list="rec">+ Recommended</button></div>`).join(''):'<p class="empty">No matches. Try another title or add it manually.</p>';
@@ -204,9 +404,10 @@ document.addEventListener('click',e=>{
   const t=e.target;
   if(t.matches('.row p'))t.classList.toggle('open');
   const b=t.closest('button');if(!b)return;
-  if(b.dataset.tab){tab=b.dataset.tab;genre='';render()}
+  if(b.dataset.view){view=b.dataset.view;genre='';render()}
+  else if(b.dataset.tab){tab=b.dataset.tab;genre='';render()}
   else if(b.dataset.g!==undefined){genre=b.dataset.g;render()}
-  else if(b.dataset.add){addMovie(found[b.dataset.add],b.dataset.list);b.textContent='Added ✓';b.disabled=true}
+  else if(b.dataset.add){b.disabled=true;b.textContent='Adding…';build(found[b.dataset.add].tmdbId,view).then(m=>{addMovie(m,b.dataset.list);b.textContent='Added ✓'}).catch(e=>{b.textContent='Failed';alert(e.message)})}
   else if(b.dataset.act){
     const id=b.closest('.row').dataset.id,m=movies.find(x=>String(x.id)===id);
     if(b.dataset.act==='move'){m.list=m.list==='watch'?'rec':'watch';save()}
@@ -243,6 +444,9 @@ $('#imp').onchange=async e=>{
     if(Array.isArray(d)&&confirm('Replace your current lists with this backup?')){movies=d;save();$('#settings').close()}}
   catch{alert('That file is not a valid backup.')}
 };
+$('#seedM').onclick=()=>bulk(SEED.movie,'movie');
+$('#seedS').onclick=()=>bulk(SEED.tv,'tv');
+$('#pdfBtn').onclick=pdf;
 load();
 </script>
 </body>
