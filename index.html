@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https: data:; connect-src 'self' https://api.github.com https://api.themoviedb.org; base-uri 'none'; object-src 'none'">
+<title>Movie List</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'midnight'}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme=midnight]{color-scheme:dark;--bg:#121829;--panel:#1b2340;--field:#0e1322;--line:#2c3760;--text:#e8ecf8;--mute:#8e99c0;--soft:#c3cae6;--red:#ff5560;--onacc:#fff;--r:10px}
+[data-theme=amoled]{color-scheme:dark;--bg:#000;--panel:#0c0c0e;--field:#000;--line:#26262b;--text:#f2f2f2;--mute:#8b8b94;--soft:#c8c8cf;--red:#f0454a;--onacc:#fff}
+[data-theme=jelly]{color-scheme:dark;--bg:#151515;--panel:#1e1e1e;--field:#101010;--line:#353535;--text:#e8e8d3;--mute:#888;--soft:#c7c7b2;--red:#fad07a;--onacc:#151515}
+[data-theme=classic]{color-scheme:light;--bg:#f3f4f7;--panel:#fff;--field:#fff;--line:#d8dbe4;--text:#1c1d22;--mute:#6a6e7c;--soft:#43464f;--red:#d63a40;--onacc:#fff}
+body:not(.owner) .own,body.owner .vis{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,.tab{font-family:Unbounded,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:1.25rem;margin:0;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+input,select,textarea{background:var(--field);border:1px solid var(--line);color:inherit;border-radius:8px;padding:8px 10px;font:inherit;min-width:0}
+.ghost{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--mute)}
+.ghost:hover{border-color:var(--red);color:var(--text)}
+.main{background:var(--red);border:0;border-radius:999px;padding:8px 16px;font-weight:600;color:var(--onacc)}
+.bar{display:flex;gap:8px;margin-top:22px}.bar input{flex:1}
+#results:empty{display:none}
+#results{background:var(--panel);border-radius:var(--r);margin-top:10px;padding:6px 12px}
+.res{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.res:last-child{border:0}.res img,.res .noimg{width:40px;border-radius:4px}.res .t{flex:1}.res small,.row small{color:var(--mute);font-weight:400}
+.tabs{display:flex;gap:28px;margin:30px 0 18px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;padding:0 0 12px;font-size:1rem;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--text);border-color:var(--red)}.tab span{color:var(--red);font-size:.8rem;margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.85rem;color:var(--mute)}
+.chip.on{border-color:var(--red);color:var(--text)}
+.more{display:none;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.more.open{display:grid}.more label{display:grid;gap:4px;font-size:.8rem;color:var(--mute)}
+#list{padding:0;margin:20px 0 0}
+.row{display:grid;grid-template-columns:96px 1fr auto;gap:18px;padding:14px;background:var(--panel);border-radius:var(--r);margin-bottom:12px;list-style:none}
+.row img,.noimg{width:96px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:var(--field)}
+.noimg{display:grid;place-items:center;color:var(--mute);font:700 1.6rem Unbounded,sans-serif}
+.row h3{margin:0;font-size:1.05rem}.meta{color:var(--mute);font-size:.85rem}
+.row p{margin:6px 0 10px;color:var(--soft);font-size:.9rem;cursor:pointer;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.row p.open{display:block}
+.marks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem}
+.mk{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:2px 10px;color:var(--text)}
+button.mk:hover{border-color:var(--red)}
+.marks a{color:var(--mute)}.marks a:hover{color:var(--red)}
+.acts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.empty{color:var(--mute);padding:24px 0;text-align:center;margin:0}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;width:min(440px,92vw)}
+dialog::backdrop{background:#000a}dialog form,dialog>div{display:grid;gap:10px}
+dialog label{display:grid;gap:4px;font-size:.85rem;color:var(--mute)}
+.btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+footer{margin-top:40px;color:var(--mute);font-size:.78rem}
+@media(max-width:620px){.row{grid-template-columns:72px 1fr}.row img,.noimg{width:72px}.acts{grid-column:1/-1;flex-direction:row}.acts button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Movie List</h1>
+  <div class="btns"><span class="own meta" id="st"></span><button class="ghost own" id="addManual">Add manually</button><button class="ghost" id="openSet">Settings</button></div>
+</header>
+
+<div class="bar own">
+  <input id="q" type="search" placeholder="Search a movie to add (Polish or English title)" aria-label="Search a movie to add">
+  <button class="main" id="go">Search</button>
+</div>
+<div id="results"></div>
+
+<nav class="tabs">
+  <button class="tab on" data-tab="rec">Recommended<span id="cr">0</span></button>
+  <button class="tab" data-tab="watch">Watchlist<span id="cw">0</span></button>
+</nav>
+
+<div class="chips" id="chips"></div>
+<div style="margin-top:12px"><button class="ghost" id="moreBtn">More filters</button></div>
+<div class="more" id="more">
+  <label>Title contains<input id="fq"></label>
+  <label>Year from<input id="ff" type="number" min="1880" max="2100"></label>
+  <label>Year to<input id="ft" type="number" min="1880" max="2100"></label>
+  <label>Min TMDB rating<input id="fm" type="number" min="0" max="10" step="0.5"></label>
+  <label>Sort by<select id="fs"><option value="added">Recently added</option><option value="year">Year</option><option value="rating">TMDB rating</option><option value="title">Title</option></select></label>
+</div>
+
+<ul id="list"></ul>
+<footer>This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+</div>
+
+<dialog id="manual"><form method="dialog" id="mf">
+  <h2 style="margin:0">Add a movie</h2>
+  <label>Title<input name="title" required></label>
+  <label>Production year<input name="year" type="number" min="1880" max="2100"></label>
+  <label>Genres (comma separated)<input name="genres" placeholder="Drama, Thriller"></label>
+  <label>Image URL (optional)<input name="poster" type="url"></label>
+  <label>Short description<textarea name="desc" rows="3"></textarea></label>
+  <label>Filmweb mark (optional)<input name="filmweb" placeholder="7.9"></label>
+  <label>Add to<select name="list"><option value="watch">Watchlist</option><option value="rec">Recommended</option></select></label>
+  <div class="btns"><button type="button" class="ghost" data-close>Cancel</button><button class="main">Add movie</button></div>
+</form></dialog>
+
+<dialog id="settings"><div>
+  <h2 style="margin:0">Settings</h2>
+  <label>Theme<select id="theme"><option value="midnight">Dark midnight</option><option value="amoled">AMOLED black</option><option value="jelly">Polish day</option><option value="classic">Classic (light)</option></select></label>
+  <div class="vis" style="display:grid;gap:10px">
+    <h3 style="margin:8px 0 0;font-size:.95rem">Owner login</h3>
+    <label>Repository (owner/name)<input id="repo"></label>
+    <label>GitHub token<input id="tok" type="password" autocomplete="off" placeholder="Fine-grained token with Contents: read and write"></label>
+    <button class="main" id="login">Log in as owner</button>
+  </div>
+  <div class="own" style="display:grid;gap:10px">
+    <label>TMDB API key (free, needed for search)<input id="key" autocomplete="off" placeholder="Paste your v3 API key"></label>
+    <div class="btns"><button class="ghost" id="saveKey">Save key</button><button class="ghost" id="exp">Download backup</button><label class="ghost" style="cursor:pointer">Restore backup<input id="imp" type="file" accept=".json" hidden></label><button class="ghost" id="logout">Log out</button></div>
+  </div>
+  <div class="btns"><button class="ghost" data-close>Close</button></div>
+</div></dialog>
+
+<script>
+const G={28:'Action',12:'Adventure',16:'Animation',35:'Comedy',80:'Crime',99:'Documentary',18:'Drama',10751:'Family',14:'Fantasy',36:'History',27:'Horror',10402:'Music',9648:'Mystery',10749:'Romance',878:'Sci-Fi',10770:'TV Movie',53:'Thriller',10752:'War',37:'Western'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let movies=[],key=store.get('tmdbKey',''),token=store.get('token',''),repo=store.get('repo',guessRepo()),owner=false,sha='',tab='rec',genre='',found=[],timer,busy=false,again=false;
+const st=t=>{$('#st').textContent=t};
+function guessRepo(){const h=location.hostname,p=location.pathname.split('/')[1]||'';return h.endsWith('github.io')?h.split('.')[0]+'/'+(p&&!p.includes('.')?p:h):''}
+const enc=s=>{let r='';new TextEncoder().encode(s).forEach(c=>r+=String.fromCharCode(c));return btoa(r)};
+const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const gh=(path,opt={})=>fetch('https://api.github.com/repos/'+repo+path,{...opt,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},cache:'no-store'});
+async function pull(){
+  const r=await gh('/contents/movies.json');
+  if(r.status===404){sha='';return[]}
+  if(!r.ok)throw new Error('GitHub answered '+r.status);
+  const j=await r.json();sha=j.sha;return JSON.parse(dec(j.content));
+}
+async function push(){
+  st('Saving…');
+  const r=await gh('/contents/movies.json',{method:'PUT',body:JSON.stringify({message:'Update movie list',content:enc(JSON.stringify(movies,null,1)),...(sha&&{sha})})});
+  if(!r.ok){st(r.status===409||r.status===422?'Out of date. Reload the page.':'Could not save ('+r.status+')');return}
+  sha=(await r.json()).content.sha;st('Saved to GitHub ✓');
+}
+function queue(){clearTimeout(timer);st('Unsaved changes…');timer=setTimeout(async()=>{if(busy){again=true;return}busy=true;try{await push()}catch{st('Could not save. Check your connection.')}busy=false;if(again){again=false;queue()}},1200)}
+async function load(){
+  if(token){try{movies=await pull();owner=true}catch(e){alert('Owner mode unavailable ('+e.message+'). Showing the public list.')}}
+  if(!owner){try{const r=await fetch('movies.json',{cache:'no-store'});movies=r.ok?await r.json():[]}catch{movies=[]}}
+  document.body.classList.toggle('owner',owner);
+  render();
+}
+
+function save(){render();if(owner)queue()}
+
+function row(m){
+  const img=m.poster?`<img src="${esc(m.poster)}" alt="" loading="lazy">`:`<div class="noimg">${esc((m.title||'?')[0])}</div>`;
+  const fw=owner?`<button class="mk" data-act="fw">${m.filmweb?'Filmweb '+esc(m.filmweb):'+ Filmweb mark'}</button>`:m.filmweb?`<span class="mk">Filmweb ${esc(m.filmweb)}</span>`:'';
+  return `<li class="row" data-id="${m.id}">${img}<div class="info"><h3>${esc(m.title)} <small>${m.year||''}</small></h3>
+  <div class="meta">${esc(m.genres.join(', '))}</div><p>${esc(m.desc)}</p>
+  <div class="marks">${m.tmdb?`<span class="mk">TMDB ${m.tmdb.toFixed(1)}</span>`:''}${fw}
+  <a href="https://www.filmweb.pl/search?q=${encodeURIComponent(m.title)}" target="_blank" rel="noopener">Open on Filmweb</a></div></div>
+  <div class="acts own"><button class="main" data-act="move">${m.list==='watch'?'Watched &amp; recommend':'Back to watchlist'}</button><button class="ghost" data-act="del">Remove</button></div></li>`;
+}
+
+function render(){
+  const inTab=movies.filter(m=>m.list===tab);
+  $('#cw').textContent=movies.filter(m=>m.list==='watch').length;
+  $('#cr').textContent=movies.filter(m=>m.list==='rec').length;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  const gs=[...new Set(inTab.flatMap(m=>m.genres))].sort();
+  if(genre&&!gs.includes(genre))genre='';
+  $('#chips').innerHTML=['',...gs].map(g=>`<button class="chip${g===genre?' on':''}" data-g="${esc(g)}">${g?esc(g):'All'}</button>`).join('');
+  const q=$('#fq').value.trim().toLowerCase(),from=+$('#ff').value,to=+$('#ft').value,min=+$('#fm').value;
+  const L=inTab.filter(m=>(!genre||m.genres.includes(genre))&&(!q||m.title.toLowerCase().includes(q))&&(!from||m.year>=from)&&(!to||(m.year&&m.year<=to))&&(!min||(m.tmdb||0)>=min));
+  const s={added:(a,b)=>b.added-a.added,year:(a,b)=>(b.year||0)-(a.year||0),rating:(a,b)=>(b.tmdb||0)-(a.tmdb||0),title:(a,b)=>a.title.localeCompare(b.title)};
+  L.sort(s[$('#fs').value]);
+  $('#list').innerHTML=L.length?L.map(row).join(''):`<p class="empty">${inTab.length?'No movies match these filters.':!owner?'Nothing on this list yet.':tab==='watch'?'Your watchlist is empty. Search above to add a movie.':'Nothing here yet. Mark a watched movie to recommend it.'}</p>`;
+}
+
+function addMovie(m,list){
+  if(m.tmdbId&&movies.some(x=>x.tmdbId===m.tmdbId)){alert('That movie is already on one of your lists.');return}
+  movies.unshift({filmweb:'',...m,id:Date.now()+Math.random().toString(36).slice(2,6),list,added:Date.now()});
+  save();
+}
+
+async function search(){
+  const q=$('#q').value.trim(),box=$('#results');
+  if(!q)return;
+  if(!key){box.innerHTML='<p class="empty">Add your free TMDB key in Settings to search. You can still add movies manually.</p>';return}
+  box.innerHTML='<p class="empty">Searching…</p>';
+  try{
+    const r=await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${encodeURIComponent(key)}&language=pl-PL&query=${encodeURIComponent(q)}`);
+    if(!r.ok)throw new Error(r.status===401?'TMDB rejected the key. Check it in Settings.':'Search failed (error '+r.status+').');
+    found=(await r.json()).results.slice(0,8).map(x=>({tmdbId:x.id,title:x.title,year:+(x.release_date||'').slice(0,4)||0,genres:(x.genre_ids||[]).map(i=>G[i]).filter(Boolean),desc:x.overview||'',poster:x.poster_path?'https://image.tmdb.org/t/p/w185'+x.poster_path:'',tmdb:x.vote_average||0}));
+    box.innerHTML=found.length?found.map((m,i)=>`<div class="res">${m.poster?`<img src="${esc(m.poster)}" alt="">`:'<div class="noimg" style="aspect-ratio:2/3"></div>'}
+      <div class="t">${esc(m.title)} <small>${m.year||''}</small></div>
+      <button class="ghost" data-add="${i}" data-list="watch">+ Watchlist</button><button class="ghost" data-add="${i}" data-list="rec">+ Recommended</button></div>`).join(''):'<p class="empty">No matches. Try another title or add it manually.</p>';
+  }catch(e){box.innerHTML=`<p class="empty">${esc(e.message.includes('fetch')?'Could not reach TMDB. Check your connection.':e.message)}</p>`}
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.matches('.row p'))t.classList.toggle('open');
+  const b=t.closest('button');if(!b)return;
+  if(b.dataset.tab){tab=b.dataset.tab;genre='';render()}
+  else if(b.dataset.g!==undefined){genre=b.dataset.g;render()}
+  else if(b.dataset.add){addMovie(found[b.dataset.add],b.dataset.list);b.textContent='Added ✓';b.disabled=true}
+  else if(b.dataset.act){
+    const id=b.closest('.row').dataset.id,m=movies.find(x=>String(x.id)===id);
+    if(b.dataset.act==='move'){m.list=m.list==='watch'?'rec':'watch';save()}
+    if(b.dataset.act==='del'&&confirm('Remove "'+m.title+'" from your lists?')){movies=movies.filter(x=>x!==m);save()}
+    if(b.dataset.act==='fw'){const v=prompt('Filmweb mark for "'+m.title+'" (e.g. 7.9). Leave empty to clear.',m.filmweb||'');if(v!==null){m.filmweb=v.trim();save()}}
+  }
+  else if(b.hasAttribute('data-close'))b.closest('dialog').close();
+});
+
+$('#go').onclick=search;
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+$('#moreBtn').onclick=()=>{const o=$('#more').classList.toggle('open');$('#moreBtn').textContent=o?'Fewer filters':'More filters'};
+['#fq','#ff','#ft','#fm','#fs'].forEach(s=>$(s).addEventListener('input',render));
+$('#addManual').onclick=()=>$('#manual').showModal();
+$('#openSet').onclick=()=>{$('#theme').value=localStorage.getItem('theme')||'midnight';$('#key').value=key;$('#repo').value=repo;$('#settings').showModal()};
+$('#theme').onchange=e=>{document.documentElement.dataset.theme=e.target.value;try{localStorage.setItem('theme',e.target.value)}catch{}};
+$('#saveKey').onclick=()=>{key=$('#key').value.trim();store.set('tmdbKey',key);$('#settings').close()};
+$('#login').onclick=async()=>{
+  const t=$('#tok').value.trim(),rp=$('#repo').value.trim();
+  try{const x=await fetch('https://api.github.com/repos/'+rp,{headers:{Authorization:'Bearer '+t}});const j=await x.json();
+    if(!x.ok||!j.permissions?.push)throw 0;
+    store.set('token',t);store.set('repo',rp);location.reload()}
+  catch{alert('Login failed. Check the repository name (owner/name) and that the token can write to it.')}
+};
+$('#logout').onclick=()=>{store.set('token','');location.reload()};
+$('#mf').addEventListener('submit',e=>{
+  const d=Object.fromEntries(new FormData(e.target));
+  addMovie({title:d.title.trim(),year:+d.year||0,genres:d.genres.split(',').map(s=>s.trim()).filter(Boolean),desc:d.desc.trim(),poster:/^https?:/.test(d.poster)?d.poster:'',tmdb:0,filmweb:d.filmweb.trim()},d.list);
+  e.target.reset();
+});
+$('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(movies,null,1)],{type:'application/json'}));a.download='movie-list-backup.json';a.click()};
+$('#imp').onchange=async e=>{
+  try{const d=JSON.parse(await e.target.files[0].text());
+    if(Array.isArray(d)&&confirm('Replace your current lists with this backup?')){movies=d;save();$('#settings').close()}}
+  catch{alert('That file is not a valid backup.')}
+};
+load();
+</script>
+</body>
+</html>
