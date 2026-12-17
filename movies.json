@@ -1,6 +1,33 @@
 [
  {
   "filmweb": "",
+  "type": "movie",
+  "tmdbId": 9008,
+  "title": "Informator",
+  "year": 1999,
+  "genres": [
+   "Dramat",
+   "Thriller"
+  ],
+  "desc": "Poznaj mechanizmy działania wielkich korporacji oraz zagrożenia, jakie stwarza ich funkcjonowanie, oglądając oparty na faktach, biograficzny dramat, wyreżyserowany przez samego Michaela Manna.\r Kiedy dr. Jeffrey Wigand (Russell Crowe), naukowiec  zatrudniony w jednym z największych koncernów tytoniowych w USA zostaje zwolniony, decyduje się zostać informatorem dziennikarza Lowella Bergmana (Al Pacino) i ujawnić kompromitujące fakty na temat kulisów przemysłu tytoniowego. Wkrótce przekonuje się, że bezwzględni szefowie korporacji zrobią wszystko, by ocalić wielomiliardowy biznes i nie dopuścić do tego, by społeczeństwo poznało prawdę. Wigand i Bergman podejmują nierówną walkę, w której stawką będzie ich reputacja, a nawet życie.",
+  "poster": "https://image.tmdb.org/t/p/w185/3q0VmX7Hcjs5xX3YMs0C5IRskBL.jpg",
+  "tmdb": 7.474,
+  "cast": [
+   "Al Pacino",
+   "Russell Crowe",
+   "Christopher Plummer",
+   "Diane Venora",
+   "Philip Baker Hall"
+  ],
+  "directors": [
+   "Michael Mann"
+  ],
+  "id": "17975458227344nr2",
+  "list": "watch",
+  "added": 1797545822734
+ },
+ {
+  "filmweb": "",
   "tmdbId": 9475,
   "title": "Zapach kobiety",
   "year": 1992,
