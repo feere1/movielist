@@ -1,6 +1,33 @@
 [
  {
   "filmweb": "",
+  "tmdbId": 29933,
+  "type": "movie",
+  "title": "Kanał",
+  "year": 1957,
+  "genres": [
+   "Wojenny",
+   "Dramat"
+  ],
+  "desc": "Powstanie Warszawskie. Tragiczne losy żołnierzy oddziału AK, którzy z pozycji na Mokotowie usiłują przedostać się kanałami do walczącego jeszcze Śródmieścia. Wszystkich czeka śmierć. Dowódca \"Zadra\" wraca do kanału, bo oszukany przez tchórzliwego \"Kulę\" zostawił za sobą swój oddział. \"Mądry\" załamuje się, wychodzi przez właz i zostaje rozstrzelany przez Niemców. Halinka popełnia samobójstwo, \"Smukły\" ginie rozbrajając granaty. Ciężko ranny \"Korab\" i \"Stokrotka\" docierają resztkami sił do Wisły, ale drogę zagradza im zamykająca kanał żelazna krata.",
+  "poster": "https://image.tmdb.org/t/p/w185/xQ8yk1V4Z2EwEtoAUdwOExCp02B.jpg",
+  "tmdb": 7.7,
+  "cast": [
+   "Teresa Iżewska",
+   "Tadeusz Janczar",
+   "Wieńczysław Gliński",
+   "Tadeusz Gwiazdowski",
+   "Stanisław Mikulski"
+  ],
+  "directors": [
+   "Andrzej Wajda"
+  ],
+  "id": "1797597754521igmf",
+  "list": "rec",
+  "added": 1797597754521
+ },
+ {
+  "filmweb": "",
   "tmdbId": 2671,
   "type": "movie",
   "title": "The Ring - Krąg",
