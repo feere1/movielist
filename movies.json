@@ -1,6 +1,30 @@
 [
  {
   "filmweb": "",
+  "type": "tv",
+  "tmdbId": 42699,
+  "title": "Dekalog",
+  "year": 1989,
+  "genres": [
+   "Dramat"
+  ],
+  "desc": "Składający się z dziesięciu części \"Dekalog\" trudno nazwać serialem. Nie ma tu ciągłości zdarzeń, akcji, różni są bohaterowie - jedynym człowiekiem pojawiającym się we wszystkich częściach jest tajemniczy nieznajomy grany przez Artura Barcisia. Wspólne jest za to miejsce akcji - ogromne, bezosobowe osiedle - sypialnia. Przytłaczające wielkością, niemal jednakowe bloki, ciasne mieszkania, w których rozgrywają się różne - mniejsze i większe dramaty ludzkie. Poszczególne historie opowiadane przez \"Dekalog\" odpowiadają swoją fabułą treściom niesionym przez kolejne przykazania. Trzeba jednak podkreślić, że Krzysztof Kieślowski i Krzysztof Piesiewicz nadali im formułę możliwą do przyjęcia przez każdego widza - niezależnie od światopoglądu i przekonań religijnych.",
+  "poster": "https://image.tmdb.org/t/p/w185/pcv7ccuSLgek10hryJRfmlAtQy7.jpg",
+  "tmdb": 8.369,
+  "cast": [],
+  "directors": [],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 10
+   }
+  ],
+  "id": "1797594813894bucj",
+  "list": "rec",
+  "added": 1797594813894
+ },
+ {
+  "filmweb": "",
   "type": "movie",
   "tmdbId": 11386,
   "title": "Gra pozorów",
