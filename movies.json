@@ -2088,35 +2088,6 @@
   ]
  },
  {
-  "tmdbId": 336843,
-  "type": "movie",
-  "title": "Więzień labiryntu: Lek na śmierć",
-  "year": 2018,
-  "genres": [
-   "Sci-Fi",
-   "Akcja",
-   "Przygodowy",
-   "Thriller"
-  ],
-  "desc": "W spektakularnym finale epickiej sagi o „Więźniu Labiryntu” Thomas (Dylan O'Brien) staje na czele grupy zbiegłych Streferów, którzy wyruszają z ostateczną misją. Jeśli chcą ocalić swych przyjaciół, muszą wkraść się do legendarnego Ostatniego Miasta – kontrolowanego przez DRESZCZ labiryntu, który kryje w sobie najniebezpieczniejszą z dotychczasowych pułapek. Ci, którzy wyjdą z niej żywi, poznają odpowiedzi na pytania, które Streferzy zadają sobie od chwili, gdy znaleźli się w pierwszym labiryncie.",
-  "poster": "https://image.tmdb.org/t/p/w185/64BBJaeYIDDqHHguK7GyZiALrsa.jpg",
-  "tmdb": 7.065,
-  "cast": [
-   "Dylan O'Brien",
-   "Kaya Scodelario",
-   "Thomas Brodie-Sangster",
-   "Ki Hong Lee",
-   "Dexter Darden"
-  ],
-  "directors": [
-   "Wes Ball"
-  ],
-  "filmweb": "",
-  "id": "1797544703778-39",
-  "list": "rec",
-  "added": 1797544703739
- },
- {
   "tmdbId": 70453,
   "type": "tv",
   "title": "Ostre przedmioty",
