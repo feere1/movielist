@@ -1,6 +1,35 @@
 [
  {
   "filmweb": "",
+  "type": "movie",
+  "tmdbId": 846867,
+  "title": "Mad God",
+  "year": 2021,
+  "genres": [
+   "Animacja",
+   "Fantasy",
+   "Horror",
+   "Sci-Fi"
+  ],
+  "desc": "Podążaj za Asasynem przez złowrogi świat torturowanych dusz, rozpadających się bunkrów i nędznych potworności wykutych w najbardziej pierwotnych okropnościach podświadomości. Każdy zestaw, stworzenie i wizerunek w tym makabrycznym arcydziele jest wykonany ręcznie i starannie animowany przy użyciu tradycyjnych technik poklatkowych. MAD GOD to dzieło miłości, świadectwo potęgi twórczej twardości i hołd złożony ponadczasowej sztuce animacji poklatkowej. Przygotuj oczy. Przygotuj swojego ducha. Przygotuj się na spotkanie ze swoim stwórcą.",
+  "poster": "https://image.tmdb.org/t/p/w185/105stT9GkiENXiYqvWYKoAuHKQL.jpg",
+  "tmdb": 6.787,
+  "cast": [
+   "Alex Cox",
+   "Niketa Roman",
+   "Satish Ratakonda",
+   "Arne Hain",
+   "Jake Freytag"
+  ],
+  "directors": [
+   "Phil Tippett"
+  ],
+  "id": "1797594523249dwdx",
+  "list": "watch",
+  "added": 1797594523249
+ },
+ {
+  "filmweb": "",
   "type": "tv",
   "tmdbId": 157065,
   "title": "Zagłada domu Usherów",
