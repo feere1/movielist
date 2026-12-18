@@ -1,6 +1,34 @@
 [
  {
   "filmweb": "",
+  "tmdbId": 8373,
+  "type": "movie",
+  "title": "Transformers. Zemsta upadłych",
+  "year": 2009,
+  "genres": [
+   "Sci-Fi",
+   "Akcja",
+   "Przygodowy"
+  ],
+  "desc": "Kolejna część wspaniałej, kultowej już opowieści o maszynach. Minęły dwa lata od czasu kiedy młody Sam Witwicky (Shia LaBeouf) dokonał ocalenia Ziemi przed decydującym starciem pomiędzy dwoma wojującymi ze sobą grupami robotów. Pomimo swoich precyzyjnie określonych planów, Sam po raz kolejny znajduje się w centrum śmiertelnej rozgrywki pomiędzy Autobotami i Deceptikonami, od której zależą już nie tylko losy Ziemi, ale również całego Wszechświata. Nieświadomy swojej roli w tym konflikcie, to właśnie Sam posiada klucz do rozwiązania potyczki pomiędzy siłami zła i dobra. Z pomocą przyjaciół, współpracowników z NEST-a, a nawet rodziców, Sam ostatecznie musi zmierzyć się ze swoim przeznaczeniem i prawem rządzącym losem rodziny Witwickich: Bez poświęcenia nie ma zwycięstwa!",
+  "poster": "https://image.tmdb.org/t/p/w185/607jDyts27T8nLNbaLeuO5uxmn2.jpg",
+  "tmdb": 6.231,
+  "cast": [
+   "Shia LaBeouf",
+   "Megan Fox",
+   "Peter Cullen",
+   "Hugo Weaving",
+   "Tony Todd"
+  ],
+  "directors": [
+   "Michael Bay"
+  ],
+  "id": "1797596594865bn5h",
+  "list": "seen",
+  "added": 1797596594865
+ },
+ {
+  "filmweb": "",
   "tmdbId": 335988,
   "type": "movie",
   "title": "Transformers. Ostatni rycerz",
