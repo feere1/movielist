@@ -104,6 +104,15 @@ footer{margin-top:40px;color:var(--mute);font-size:.78rem}
 button.rank{background:none;border:0;width:100%;text-align:left;padding:6px 0}.strip[hidden]{display:none}
 .sc{max-height:440px;overflow:auto;padding-right:6px}
 @media(prefers-reduced-motion:reduce){.row.again{animation:none}.row{transition:none}}
+#results{animation:drop .25s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+#results.closing{opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s}
+.res{padding:10px;margin:8px 0;border:0;border-radius:var(--r);align-items:flex-start;background:var(--field)}
+.res img,.res .noimg{width:56px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;flex:none;background:var(--bg)}
+.res p{margin:4px 0 8px;font-size:.85rem;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.res .t{flex:1;min-width:0}.res .btns{gap:6px}.res .btns button{padding:4px 12px;font-size:.82rem}.tag{margin-left:6px;font-size:.75rem}
+.res.seen,.res.again{box-shadow:0 0 0 2px var(--red),0 0 18px color-mix(in srgb,var(--red) 50%,transparent)}
+.res.rec{box-shadow:0 0 0 2px var(--gold),0 0 18px color-mix(in srgb,var(--gold) 55%,transparent)}.res.rec .tag{background:var(--gold);color:#2a1d00;border-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){#results{animation:none}}
 </style>
 </head>
 <body>
@@ -192,7 +201,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{re
 const PL={"Movie List": "Lista filmów", "Download PDF": "Pobierz PDF", "Settings": "Ustawienia", "Add manually": "Dodaj ręcznie", "Movies": "Filmy", "Series": "Seriale", "Stats": "Statystyki", "Search": "Szukaj", "Recommended": "Polecane", "Watchlist": "Do obejrzenia", "More filters": "Więcej filtrów", "Fewer filters": "Mniej filtrów", "Title contains": "Tytuł zawiera", "Year from": "Rok od", "Year to": "Rok do", "Min TMDB rating": "Min. ocena TMDB", "Sort by": "Sortuj wg", "Recently added": "Ostatnio dodane", "Year": "Rok", "TMDB rating": "Ocena TMDB", "Title": "Tytuł", "All": "Wszystkie", "Add a movie": "Dodaj film", "Production year": "Rok produkcji", "Genres (comma separated)": "Gatunki (po przecinku)", "Image URL (optional)": "Adres obrazka (opcjonalnie)", "Short description": "Krótki opis", "Filmweb mark (optional)": "Ocena Filmweb (opcjonalnie)", "Add to": "Dodaj do", "Cancel": "Anuluj", "Add movie": "Dodaj film", "Theme": "Motyw", "Dark midnight": "Ciemna północ", "AMOLED black": "Czerń AMOLED", "Classic (light)": "Klasyczny (jasny)", "Language": "Język", "Owner login": "Logowanie właściciela", "Repository (owner/name)": "Repozytorium (właściciel/nazwa)", "GitHub token": "Token GitHub", "Log in as owner": "Zaloguj jako właściciel", "TMDB API key (free, needed for search)": "Klucz API TMDB (darmowy, potrzebny do wyszukiwania)", "Save key": "Zapisz klucz", "Download backup": "Pobierz kopię zapasową", "Restore backup": "Przywróć kopię", "Log out": "Wyloguj", "Close": "Zamknij", "Import movies / series": "Importuj filmy/seriale", "Titles, one per line (a year helps matching, e.g. Heat (1995))": "Tytuły, jeden w wierszu (rok pomaga w dopasowaniu, np. Heat (1995))", "Or load a .txt file": "Albo wczytaj plik .txt (UTF-8)", "Type": "Rodzaj", "Import": "Importuj", "Paste your v3 API key": "Wklej swój klucz API v3", "Fine-grained token with Contents: read and write": "Token z uprawnieniem Contents: odczyt i zapis", "Search a movie to add (Polish or English title)": "Wyszukaj film do dodania (tytuł polski lub angielski)", "Search a series to add": "Wyszukaj serial do dodania", "+ Filmweb mark": "+ Ocena Filmweb", "Open on Filmweb": "Otwórz na Filmweb", "Watched & recommend": "Obejrzane i polecam", "Back to watchlist": "Wróć do listy do obejrzenia", "Remove": "Usuń", "No movies match these filters.": "Brak tytułów pasujących do filtrów.", "Nothing on this list yet.": "Ta lista jest jeszcze pusta.", "Your watchlist is empty. Search above to add a movie.": "Twoja lista jest pusta. Wyszukaj powyżej, aby dodać tytuł.", "Nothing here yet. Mark a watched movie to recommend it.": "Nic tu jeszcze nie ma. Oznacz obejrzany film jako polecany.", "Add your free TMDB key in Settings to search. You can still add movies manually.": "Dodaj darmowy klucz TMDB w Ustawieniach, aby wyszukiwać. Nadal możesz dodawać ręcznie.", "Searching…": "Szukam…", "No matches. Try another title or add it manually.": "Brak wyników. Spróbuj innego tytułu lub dodaj ręcznie.", "+ Watchlist": "+ Do obejrzenia", "+ Recommended": "+ Polecane", "Adding…": "Dodaję…", "Added ✓": "Dodano ✓", "Failed": "Nie udało się", "Could not reach TMDB. Check your connection.": "Nie można połączyć się z TMDB. Sprawdź połączenie.", "TMDB rejected the key. Check it in Settings.": "TMDB odrzuciło klucz. Sprawdź go w Ustawieniach.", "Saving…": "Zapisuję…", "Saved to GitHub ✓": "Zapisano na GitHubie ✓", "Out of date. Reload the page.": "Dane są nieaktualne. Odśwież stronę.", "Could not save": "Nie udało się zapisać", "Unsaved changes…": "Niezapisane zmiany…", "Could not save. Check your connection.": "Nie udało się zapisać. Sprawdź połączenie.", "That movie is already on one of your lists.": "Ten tytuł jest już na jednej z list.", "Remove from your lists?": "Usunąć z list?", "Filmweb mark (e.g. 7.9). Leave empty to clear.": "Ocena Filmweb (np. 7.9). Zostaw puste, aby wyczyścić.", "Login failed. Check the repository name (owner/name) and that the token can write to it.": "Logowanie nie powiodło się. Sprawdź nazwę repozytorium (właściciel/nazwa) i czy token ma prawo zapisu.", "Replace your current lists with this backup?": "Zastąpić obecne listy tą kopią?", "That file is not a valid backup.": "Ten plik nie jest poprawną kopią.", "Add your TMDB key in Settings first.": "Najpierw dodaj klucz TMDB w Ustawieniach.", "Importing": "Importuję", "Import finished.": "Import zakończony.", "Not found, add these by hand:": "Nie znaleziono, dodaj ręcznie:", "Every title was matched.": "Wszystkie tytuły dopasowano.", "Your cinema in numbers": "Twoje kino w liczbach", "movies": "filmów", "series": "seriali", "Your favourite genre": "Twój ulubiony gatunek", "Your favourite decade": "Twoja ulubiona dekada", "Actors you keep coming back to": "Aktorzy, do których wracasz", "Directors and creators you love": "Reżyserzy i twórcy, których cenisz", "Highest rated on your list": "Najwyżej oceniony na Twojej liście", "Show detailed charts": "Pokaż szczegółowe wykresy", "Hide detailed charts": "Ukryj wykresy", "Genres": "Gatunki", "Actors": "Aktorzy", "Directors and creators": "Reżyserzy i twórcy", "Not enough data yet.": "Za mało danych."};
 let lang=store.get('lang',(navigator.language||'').startsWith('pl')?'pl':'en');
 Object.assign(PL,{'Watched':'Obejrzane','Watched & Recommended':'Obejrzane i polecane','List':'Lista','Grid':'Siatka','Manual order':'Własna kolejność','Episodes':'Odcinki','Season':'Sezon','all':'wszystkie','Move up':'Przesuń w górę','Move down':'Przesuń w dół','Completed':'Ukończony','Your progress':'Twój postęp','episodes ticked':'odhaczonych odcinków'});
-Object.assign(PL,{'Rewatch':'Powtórka','Watch again':'Obejrzyj ponownie','Watching again':'Oglądam ponownie','Finished rewatching':'Powtórka zakończona','Drag titles to reorder (or use ↑ ↓)':'Przeciągaj tytuły, aby zmienić kolejność (lub użyj ↑ ↓)'});
+Object.assign(PL,{'In watchlist':'Na liście do obejrzenia','Rewatch':'Powtórka','Watch again':'Obejrzyj ponownie','Watching again':'Oglądam ponownie','Finished rewatching':'Powtórka zakończona','Drag titles to reorder (or use ↑ ↓)':'Przeciągaj tytuły, aby zmienić kolejność (lub użyj ↑ ↓)'});
 const L=x=>lang==='pl'?(PL[x]||x):x;
 function i18n(){
   document.documentElement.lang=lang;
@@ -384,19 +393,49 @@ function addMovie(m,list){
   save();
 }
 
+let collapseT;
+function collapse(){
+  clearTimeout(collapseT);
+  const b=$('#results');if(!b.innerHTML)return;
+  b.classList.add('closing');
+  setTimeout(()=>{if(!b.classList.contains('closing'))return;b.classList.remove('closing');b.innerHTML='';found=[]},250);
+}
+const arm=()=>{clearTimeout(collapseT);collapseT=setTimeout(collapse,15000)};
+const stateOf=f=>movies.find(x=>x.tmdbId===f.tmdbId&&(x.type||'movie')===f.type);
+function showResults(){
+  const box=$('#results');
+  box.classList.remove('closing');
+  box.innerHTML=found.map((f,i)=>{
+    const ex=stateOf(f),sx=ex?(ex.again?'again':ex.list):'',tv=f.type==='tv';
+    const tag={again:'↻ '+L(tv?'Watching again':'Rewatch'),seen:'✓ '+L('Watched'),rec:'★ '+L('Recommended'),watch:L('In watchlist')}[sx];
+    const lab={watch:L('+ Watchlist'),seen:L('Watched'),rec:'★ '+L('Recommended'),again:'↻ '+L(tv?'Watch again':'Rewatch')};
+    const acts=({'':['watch','seen','rec'],watch:['seen','rec'],seen:['again','rec'],rec:['again'],again:[]})[sx].map(a=>`<button class="${a==='rec'?'main':'ghost'}" data-sa="${a}" data-i="${i}">${lab[a]}</button>`).join('');
+    return `<div class="res${sx&&sx!=='watch'?' '+sx:''}">${f.poster?`<img src="${esc(f.poster)}" alt="" draggable="false">`:'<div class="noimg"></div>'}<div class="t"><b>${esc(f.title)}</b> <small>${f.year||''}</small>${tag?`<span class="mk tag">${tag}</span>`:''}${f.directors?.length?`<div class="meta">${esc(f.directors.join(', '))}</div>`:''}<p>${esc(f.desc)}</p><div class="btns" style="justify-content:flex-start">${acts}</div></div></div>`;
+  }).join('');
+}
+function pick(f,a,el){
+  const ex=stateOf(f);
+  if(a==='again'){if(ex){ex.again=true;if(ex.type==='tv')ex.w=[]}}
+  else{
+    if(a!=='watch'&&(!ex||ex.list==='watch'))confetti(el,150);
+    if(ex)ex.list=a;
+    else movies.unshift({filmweb:'',...f,id:Date.now()+Math.random().toString(36).slice(2,6),list:a,added:Date.now()});
+  }
+  save();showResults();arm();
+}
 async function search(){
   const q=$('#q').value.trim(),box=$('#results');
-  if(!q)return;
+  clearTimeout(collapseT);box.classList.remove('closing');
+  if(!q){collapse();return}
   if(!key){box.innerHTML='<p class="empty">'+L('Add your free TMDB key in Settings to search. You can still add movies manually.')+'</p>';return}
   box.innerHTML='<p class="empty">'+L('Searching…')+'</p>';
   try{
-    found=(await tmdb('/search/'+view,'&query='+encodeURIComponent(q))).results.slice(0,8).map(x=>({tmdbId:x.id,title:x.title||x.name,year:+(x.release_date||x.first_air_date||'').slice(0,4)||0,poster:x.poster_path?'https://image.tmdb.org/t/p/w185'+x.poster_path:''}));
-    box.innerHTML=found.length?found.map((m,i)=>`<div class="res">${m.poster?`<img src="${esc(m.poster)}" alt="">`:'<div class="noimg" style="aspect-ratio:2/3"></div>'}
-      <div class="t">${esc(m.title)} <small>${m.year||''}</small></div>
-      <button class="ghost" data-add="${i}" data-list="watch">${L('+ Watchlist')}</button><button class="ghost" data-add="${i}" data-list="rec">${L('+ Recommended')}</button></div>`).join(''):'<p class="empty">'+L('No matches. Try another title or add it manually.')+'</p>';
+    const hits=(await tmdb('/search/'+view,'&query='+encodeURIComponent(q))).results.slice(0,8);
+    found=(await Promise.all(hits.map(h=>build(h.id,view).catch(()=>null)))).filter(Boolean);
+    if(!found.length){box.innerHTML='<p class="empty">'+L('No matches. Try another title or add it manually.')+'</p>';return}
+    showResults();
   }catch(e){box.innerHTML=`<p class="empty">${esc(e.message.includes('fetch')?L('Could not reach TMDB. Check your connection.'):e.message)}</p>`}
 }
-
 document.addEventListener('click',e=>{
   const t=e.target;
   if(t.matches('.row p'))t.classList.toggle('open');
@@ -405,7 +444,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.tab){tab=b.dataset.tab;genre='';render()}
   else if(b.dataset.g!==undefined){genre=b.dataset.g;render()}
   else if(b.dataset.lay){layout=b.dataset.lay;store.set('layout',layout);render()}
-  else if(b.dataset.add){b.disabled=true;b.textContent=L('Adding…');build(found[b.dataset.add].tmdbId,view).then(m=>{addMovie(m,b.dataset.list);b.textContent=L('Added ✓')}).catch(e=>{b.textContent=L('Failed');alert(e.message)})}
+  else if(b.dataset.sa){pick(found[b.dataset.i],b.dataset.sa,b)}
   else if(b.dataset.act){
     const id=b.closest('.row').dataset.id,m=movies.find(x=>String(x.id)===id);
     if(b.dataset.act==='to'){if(m.list==='watch'&&b.dataset.to!=='watch')confetti(b,150);m.list=b.dataset.to;save()}
@@ -422,6 +461,7 @@ document.addEventListener('click',e=>{
 });
 
 $('#go').onclick=search;
+$('#q').addEventListener('input',()=>{if(!$('#q').value.trim())collapse()});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
 $('#moreBtn').onclick=()=>{const o=$('#more').classList.toggle('open');$('#moreBtn').textContent=o?L('Fewer filters'):L('More filters')};
 ['#fq','#ff','#ft','#fm','#fs'].forEach(s=>$(s).addEventListener('input',render));
