@@ -1,6 +1,34 @@
 [
  {
   "filmweb": "",
+  "tmdbId": 98631,
+  "type": "movie",
+  "title": "ヒミズ",
+  "year": 2012,
+  "genres": [
+   "Kryminał",
+   "Dramat",
+   "Thriller"
+  ],
+  "desc": "Opowieść o porzuconym przez rodziców gimnazjaliście, który pragnie wieść życie tak  przeciętne, jak to tylko możliwe. W praktyce okazuje się to niewykonalne, gdy los nie szczędzi  sytuacji, w których o normalność niezwykle trudno.",
+  "poster": "https://image.tmdb.org/t/p/w185/caJetaAflVVCZTgAEKxFhojAVEg.jpg",
+  "tmdb": 7.076,
+  "cast": [
+   "染谷将太",
+   "二階堂ふみ",
+   "Tetsu Watanabe",
+   "光石研",
+   "でんでん"
+  ],
+  "directors": [
+   "園子温"
+  ],
+  "id": "1797597090944zeii",
+  "list": "rec",
+  "added": 1797597090944
+ },
+ {
+  "filmweb": "",
   "tmdbId": 598,
   "type": "movie",
   "title": "Miasto Boga",
