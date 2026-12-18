@@ -78,12 +78,12 @@ footer{margin-top:40px;color:var(--mute);font-size:.78rem}
 .c1{background:linear-gradient(135deg,#5b2bd6,#d4108f)}.c2{background:linear-gradient(135deg,#0a8f7a,#4d8f1a)}.c3{background:linear-gradient(135deg,#d9480f,#a61e4d)}.c4{background:linear-gradient(135deg,#1c64f2,#6d28d9)}.c5{background:linear-gradient(135deg,#a5198f,#4c1d95)}.c6{background:linear-gradient(135deg,#b45309,#7f1d1d)}
 #charts{background:var(--panel);border-radius:var(--r);padding:4px 18px 18px;margin-top:12px}#chartsBtn{margin:8px 0}
 @media(prefers-reduced-motion:reduce){.card{transition:none;opacity:1;transform:none}}
-.row.done{box-shadow:0 0 0 2px #f5c542,0 0 26px #f5c54299;animation:glow 2.4s ease-in-out infinite alternate}
-@keyframes glow{to{box-shadow:0 0 0 2px #ffd966,0 0 46px #ffd966cc}}
+.row.done{box-shadow:0 0 0 2px var(--gold),0 0 26px color-mix(in srgb,var(--gold) 60%,transparent);animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 0 2px var(--gold),0 0 46px color-mix(in srgb,var(--gold) 85%,transparent)}}
 .row.new{animation:rowIn .55s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes rowIn{from{opacity:0;transform:translateY(-16px) scale(.95)}}
 .row.drag{opacity:.4}.row[draggable=true]{cursor:grab}
-.prog{height:6px;border-radius:3px;background:var(--field);overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--red);transition:width .4s}.row.done .prog i,.gold{background:#f5c542;color:#2a1d00;border-color:#f5c542}
+.prog{height:6px;border-radius:3px;background:var(--field);overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--red);transition:width .4s}.row.done .prog i,.gold{background:var(--gold);color:#2a1d00;border-color:var(--gold)}
 .eps{margin-top:8px}.sn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:.85rem}.sn .ep{flex-basis:100%}
 .ep{display:flex;flex-wrap:wrap;gap:4px}.e{width:30px;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--field);color:var(--mute);font-size:.75rem}.e.on{background:var(--red);border-color:var(--red);color:var(--onacc)}.e:disabled{cursor:default}
 .mv{display:flex;gap:6px}.mv button{flex:1}
@@ -95,6 +95,15 @@ footer{margin-top:40px;color:var(--mute);font-size:.78rem}
 .ringbox{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:12px}.ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(#fff var(--p),#fff3 0);display:grid;place-items:center;position:relative}.ring::before{content:"";position:absolute;inset:12px;border-radius:50%;background:#0c4f70}.ring b{position:relative;font:700 1.5rem Unbounded,system-ui,sans-serif}
 .cols{display:flex;gap:8px;align-items:flex-end;height:130px}.cols div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.cols i{display:block;width:100%;background:#fff;opacity:.85;border-radius:6px 6px 0 0;min-height:4px}.cols small{margin-top:4px;font-size:.7rem}
 @media(prefers-reduced-motion:reduce){.row.done,.row.new{animation:none}}
+.row{transition:transform .2s ease,box-shadow .2s ease}
+:root{--gold:#ffd166}[data-theme=amoled]{--gold:#ffc933}[data-theme=jelly]{--gold:#ffb964}[data-theme=classic]{--gold:#d99100}
+.row.again:not(.done){box-shadow:0 0 0 2px var(--red),0 0 26px color-mix(in srgb,var(--red) 55%,transparent);animation:glowT 2.4s ease-in-out infinite alternate}
+@keyframes glowT{to{box-shadow:0 0 0 2px var(--red),0 0 46px color-mix(in srgb,var(--red) 85%,transparent)}}
+.again-b{background:var(--red);color:var(--onacc);border-color:var(--red)}
+.row.drag{opacity:.5;transform:scale(.97)}.row.over{transform:scale(1.02);box-shadow:0 0 0 2px var(--red)}
+button.rank{background:none;border:0;width:100%;text-align:left;padding:6px 0}.strip[hidden]{display:none}
+.sc{max-height:440px;overflow:auto;padding-right:6px}
+@media(prefers-reduced-motion:reduce){.row.again{animation:none}.row{transition:none}}
 </style>
 </head>
 <body>
@@ -128,6 +137,7 @@ footer{margin-top:40px;color:var(--mute);font-size:.78rem}
   <label>Sort by<select id="fs"><option value="manual">Manual order</option><option value="added">Recently added</option><option value="year">Year</option><option value="rating">TMDB rating</option><option value="title">Title</option></select></label>
 </div>
 
+<p class="meta own" id="hint" style="margin:14px 0 0"></p>
 <ul id="list"></ul>
 </div>
 <div id="stats" hidden></div><div id="pdf"></div>
@@ -182,6 +192,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{re
 const PL={"Movie List": "Lista filmów", "Download PDF": "Pobierz PDF", "Settings": "Ustawienia", "Add manually": "Dodaj ręcznie", "Movies": "Filmy", "Series": "Seriale", "Stats": "Statystyki", "Search": "Szukaj", "Recommended": "Polecane", "Watchlist": "Do obejrzenia", "More filters": "Więcej filtrów", "Fewer filters": "Mniej filtrów", "Title contains": "Tytuł zawiera", "Year from": "Rok od", "Year to": "Rok do", "Min TMDB rating": "Min. ocena TMDB", "Sort by": "Sortuj wg", "Recently added": "Ostatnio dodane", "Year": "Rok", "TMDB rating": "Ocena TMDB", "Title": "Tytuł", "All": "Wszystkie", "Add a movie": "Dodaj film", "Production year": "Rok produkcji", "Genres (comma separated)": "Gatunki (po przecinku)", "Image URL (optional)": "Adres obrazka (opcjonalnie)", "Short description": "Krótki opis", "Filmweb mark (optional)": "Ocena Filmweb (opcjonalnie)", "Add to": "Dodaj do", "Cancel": "Anuluj", "Add movie": "Dodaj film", "Theme": "Motyw", "Dark midnight": "Ciemna północ", "AMOLED black": "Czerń AMOLED", "Classic (light)": "Klasyczny (jasny)", "Language": "Język", "Owner login": "Logowanie właściciela", "Repository (owner/name)": "Repozytorium (właściciel/nazwa)", "GitHub token": "Token GitHub", "Log in as owner": "Zaloguj jako właściciel", "TMDB API key (free, needed for search)": "Klucz API TMDB (darmowy, potrzebny do wyszukiwania)", "Save key": "Zapisz klucz", "Download backup": "Pobierz kopię zapasową", "Restore backup": "Przywróć kopię", "Log out": "Wyloguj", "Close": "Zamknij", "Import movies / series": "Importuj filmy/seriale", "Titles, one per line (a year helps matching, e.g. Heat (1995))": "Tytuły, jeden w wierszu (rok pomaga w dopasowaniu, np. Heat (1995))", "Or load a .txt file": "Albo wczytaj plik .txt (UTF-8)", "Type": "Rodzaj", "Import": "Importuj", "Paste your v3 API key": "Wklej swój klucz API v3", "Fine-grained token with Contents: read and write": "Token z uprawnieniem Contents: odczyt i zapis", "Search a movie to add (Polish or English title)": "Wyszukaj film do dodania (tytuł polski lub angielski)", "Search a series to add": "Wyszukaj serial do dodania", "+ Filmweb mark": "+ Ocena Filmweb", "Open on Filmweb": "Otwórz na Filmweb", "Watched & recommend": "Obejrzane i polecam", "Back to watchlist": "Wróć do listy do obejrzenia", "Remove": "Usuń", "No movies match these filters.": "Brak tytułów pasujących do filtrów.", "Nothing on this list yet.": "Ta lista jest jeszcze pusta.", "Your watchlist is empty. Search above to add a movie.": "Twoja lista jest pusta. Wyszukaj powyżej, aby dodać tytuł.", "Nothing here yet. Mark a watched movie to recommend it.": "Nic tu jeszcze nie ma. Oznacz obejrzany film jako polecany.", "Add your free TMDB key in Settings to search. You can still add movies manually.": "Dodaj darmowy klucz TMDB w Ustawieniach, aby wyszukiwać. Nadal możesz dodawać ręcznie.", "Searching…": "Szukam…", "No matches. Try another title or add it manually.": "Brak wyników. Spróbuj innego tytułu lub dodaj ręcznie.", "+ Watchlist": "+ Do obejrzenia", "+ Recommended": "+ Polecane", "Adding…": "Dodaję…", "Added ✓": "Dodano ✓", "Failed": "Nie udało się", "Could not reach TMDB. Check your connection.": "Nie można połączyć się z TMDB. Sprawdź połączenie.", "TMDB rejected the key. Check it in Settings.": "TMDB odrzuciło klucz. Sprawdź go w Ustawieniach.", "Saving…": "Zapisuję…", "Saved to GitHub ✓": "Zapisano na GitHubie ✓", "Out of date. Reload the page.": "Dane są nieaktualne. Odśwież stronę.", "Could not save": "Nie udało się zapisać", "Unsaved changes…": "Niezapisane zmiany…", "Could not save. Check your connection.": "Nie udało się zapisać. Sprawdź połączenie.", "That movie is already on one of your lists.": "Ten tytuł jest już na jednej z list.", "Remove from your lists?": "Usunąć z list?", "Filmweb mark (e.g. 7.9). Leave empty to clear.": "Ocena Filmweb (np. 7.9). Zostaw puste, aby wyczyścić.", "Login failed. Check the repository name (owner/name) and that the token can write to it.": "Logowanie nie powiodło się. Sprawdź nazwę repozytorium (właściciel/nazwa) i czy token ma prawo zapisu.", "Replace your current lists with this backup?": "Zastąpić obecne listy tą kopią?", "That file is not a valid backup.": "Ten plik nie jest poprawną kopią.", "Add your TMDB key in Settings first.": "Najpierw dodaj klucz TMDB w Ustawieniach.", "Importing": "Importuję", "Import finished.": "Import zakończony.", "Not found, add these by hand:": "Nie znaleziono, dodaj ręcznie:", "Every title was matched.": "Wszystkie tytuły dopasowano.", "Your cinema in numbers": "Twoje kino w liczbach", "movies": "filmów", "series": "seriali", "Your favourite genre": "Twój ulubiony gatunek", "Your favourite decade": "Twoja ulubiona dekada", "Actors you keep coming back to": "Aktorzy, do których wracasz", "Directors and creators you love": "Reżyserzy i twórcy, których cenisz", "Highest rated on your list": "Najwyżej oceniony na Twojej liście", "Show detailed charts": "Pokaż szczegółowe wykresy", "Hide detailed charts": "Ukryj wykresy", "Genres": "Gatunki", "Actors": "Aktorzy", "Directors and creators": "Reżyserzy i twórcy", "Not enough data yet.": "Za mało danych."};
 let lang=store.get('lang',(navigator.language||'').startsWith('pl')?'pl':'en');
 Object.assign(PL,{'Watched':'Obejrzane','Watched & Recommended':'Obejrzane i polecane','List':'Lista','Grid':'Siatka','Manual order':'Własna kolejność','Episodes':'Odcinki','Season':'Sezon','all':'wszystkie','Move up':'Przesuń w górę','Move down':'Przesuń w dół','Completed':'Ukończony','Your progress':'Twój postęp','episodes ticked':'odhaczonych odcinków'});
+Object.assign(PL,{'Rewatch':'Powtórka','Watch again':'Obejrzyj ponownie','Watching again':'Oglądam ponownie','Finished rewatching':'Powtórka zakończona','Drag titles to reorder (or use ↑ ↓)':'Przeciągaj tytuły, aby zmienić kolejność (lub użyj ↑ ↓)'});
 const L=x=>lang==='pl'?(PL[x]||x):x;
 function i18n(){
   document.documentElement.lang=lang;
@@ -228,7 +239,7 @@ function tick(m,ks,el){
   const W=new Set(m.w||[]),on=!ks.every(k=>W.has(k));
   ks.forEach(k=>on?W.add(k):W.delete(k));
   m.w=[...W];
-  if(on)confetti(el,m.w.length>=tot(m)?170:50);
+  if(on)confetti(el,m.w.length>=tot(m)?170:ks.length>1?60:22);
   save();
 }
 function place(id,tid,after){
@@ -238,6 +249,13 @@ function place(id,tid,after){
   const j=movies.findIndex(x=>String(x.id)===tid);
   movies.splice(after?j+1:j,0,a);
   save();
+}
+function flip(before){
+  document.querySelectorAll('#list .row').forEach(el=>{
+    const a=before.get(el.dataset.id),b=el.getBoundingClientRect();
+    if(a){const dx=a.left-b.left,dy=a.top-b.top;if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'})}
+    else if(!fresh.has(el.dataset.id))el.animate([{opacity:0,transform:'translateY(10px) scale(.98)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
+  });
 }
 const PART=[];let cfOn=false;
 function confetti(el,n=50){
@@ -285,10 +303,11 @@ async function bulk(text,type,list){
   save();
   alert(L('Import finished.')+' '+(miss.length?L('Not found, add these by hand:')+'\n'+miss.join('\n'):L('Every title was matched.')));
 }
-const topN=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,10)};
-const chart=(t,rows)=>`<h3 class="sh">${t}</h3>`+(rows.length?rows.map(([k,v])=>`<div class="bar2"><span title="${esc(k)}">${esc(k)}</span><i style="width:${v/rows[0][1]*100}%"></i><b>${v}</b></div>`).join(''):`<p class="empty">${L('Not enough data yet.')}</p>`);
-const faces=(r,key,name)=>r.filter(m=>m.poster&&(m[key]||[]).includes(name)).slice(0,8).map(m=>`<img src="${esc(m.poster)}" alt="" loading="lazy">`).join('');
-const rank=(rows,r,key)=>rows.slice(0,5).map(([k,v],i)=>`<div class="rank"><b>${i+1}</b><span>${esc(k)}</span><small>${v}×</small></div>`).join('')+`<div class="strip">${faces(r,key,rows[0][0])}</div>`;
+const tally=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
+const topN=a=>tally(a).slice(0,10);
+const chart=(t,rows)=>`<h3 class="sh">${t} (${rows.length})</h3>`+(rows.length?`<div class="sc">${rows.map(([k,v])=>`<div class="bar2"><span title="${esc(k)}">${esc(k)}</span><i style="width:${v/rows[0][1]*100}%"></i><b>${v}</b></div>`).join('')}</div>`:`<p class="empty">${L('Not enough data yet.')}</p>`);
+const faces=(r,key,name)=>r.filter(m=>m.poster&&(m[key]||[]).includes(name)).map(m=>`<img src="${esc(m.poster)}" alt="${esc(m.title)}" title="${esc(m.title)}${m.year?' ('+m.year+')':''}" loading="lazy">`).join('');
+const rank=(rows,r,key)=>rows.slice(0,8).map(([k,v],i)=>`<button class="rank" aria-label="${esc(k)}"><b>${i+1}</b><span>${esc(k)}</span><small>${v}× ▾</small></button><div class="strip"${i?' hidden':''}>${faces(r,key,k)}</div>`).join('');
 function stats(){
   const r=movies.filter(m=>m.list==='rec'),el=$('#stats');
   if(!r.length){el.innerHTML=`<p class="empty">${L('Nothing here yet. Mark a watched movie to recommend it.')}</p>`;return}
@@ -302,7 +321,7 @@ function stats(){
     +(A[0]?card('c4',`<small>${L('Actors you keep coming back to')}</small>${rank(A,r,'cast')}`):'')
     +(D[0]?card('c5',`<small>${L('Directors and creators you love')}</small>${rank(D,r,'directors')}`):'')
     +(best?card('c6',`<small>${L('Highest rated on your list')}</small><div class="big">${esc(best.title)}</div><div class="pills"><span>TMDB ${best.tmdb.toFixed(1)}</span>${best.year?`<span>${best.year}</span>`:''}</div>`):'')
-    +`<button class="ghost" id="chartsBtn">${L('Show detailed charts')}</button><div id="charts" hidden>${chart(L('Genres'),Gs)}${chart(L('Actors'),A)}${chart(L('Directors and creators'),D)}</div>`;
+    +`<button class="ghost" id="chartsBtn">${L('Show detailed charts')}</button><div id="charts" hidden>${chart(L('Genres'),tally(r.flatMap(m=>m.genres)))}${chart(L('Actors'),tally(r.flatMap(m=>m.cast||[])).filter(e=>e[1]>=2))}${chart(L('Directors and creators'),tally(r.flatMap(m=>m.directors||[])))}</div>`;
   $('#chartsBtn').onclick=e=>{const c=$('#charts');c.hidden=!c.hidden;e.target.textContent=L(c.hidden?L('Show detailed charts'):L('Hide detailed charts'))};
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');e.target.querySelectorAll('.cnt').forEach(c=>{const n=+c.dataset.n;if(calm){c.textContent=n;return}let t0;const f=ts=>{t0??=ts;const p=Math.min((ts-t0)/1000,1);c.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.3});
@@ -323,11 +342,13 @@ function row(m){
   const T=tot(m),got=(m.w||[]).length,tv=m.type==='tv'&&T>0,done=tv&&got>=T;
   const ep=tv?`<div class="prog"><i style="width:${Math.min(100,got/T*100)}%"></i></div><div class="marks"><button class="mk" data-act="eps">${L('Episodes')} ${got}/${T}</button>${done?`<span class="mk gold">★ ${L('Completed')}</span>`:''}</div>${openEps.has(m.id)?epsPanel(m):''}`:'';
   const names={watch:'Back to watchlist',seen:'Watched',rec:'Watched & Recommended'};
-  const btns=['watch','seen','rec'].filter(l=>l!==m.list).map(l=>`<button class="${l==='rec'?'main':'ghost'}" data-act="to" data-to="${l}">${L(names[l])}</button>`).join('');
+  const btns0=['watch','seen','rec'].filter(l=>l!==m.list).map(l=>`<button class="${l==='rec'?'main':'ghost'}" data-act="to" data-to="${l}">${L(names[l])}</button>`).join('');
+  const rw=m.list!=='watch'&&!m.again?`<button class="ghost" data-act="again">↻ ${L(m.type==='tv'?'Watch again':'Rewatch')}</button>`:'';
+  const btns=m.again?`<button class="main" data-act="again">✓ ${L('Finished rewatching')}</button>`:btns0+rw;
   const mv=canDrag?`<div class="mv"><button class="ghost" data-act="up" aria-label="${L('Move up')}">↑</button><button class="ghost" data-act="dn" aria-label="${L('Move down')}">↓</button></div>`:'';
-  return `<li class="row${done?' done':''}${fresh.has(m.id)?' new':''}" data-id="${m.id}"${canDrag?' draggable="true"':''}>${img}<div class="info"><h3>${esc(m.title)} <small>${m.year||''}</small></h3>
+  return `<li class="row${done?' done':''}${m.again?' again':''}${fresh.has(m.id)?' new':''}" data-id="${m.id}"${canDrag?' draggable="true"':''}>${img}<div class="info"><h3>${esc(m.title)} <small>${m.year||''}</small></h3>
   <div class="meta">${esc(m.genres.join(', '))}</div>${m.directors?.length?`<div class="meta">${esc(m.directors.join(', '))} · ${esc((m.cast||[]).slice(0,3).join(', '))}</div>`:''}<p>${esc(m.desc)}</p>
-  <div class="marks">${m.tmdb?`<span class="mk">TMDB ${m.tmdb.toFixed(1)}</span>`:''}${fw}
+  <div class="marks">${m.again?`<span class="mk again-b">↻ ${L(m.type==='tv'?'Watching again':'Rewatch')}</span>`:''}${m.tmdb?`<span class="mk">TMDB ${m.tmdb.toFixed(1)}</span>`:''}${fw}
   <a href="https://www.filmweb.pl/search?q=${encodeURIComponent(m.title)}" target="_blank" rel="noopener">${L('Open on Filmweb')}</a></div>${ep}</div>
   <div class="acts own">${btns}<button class="ghost" data-act="del">${L('Remove')}</button>${mv}</div></li>`;
 }
@@ -337,8 +358,8 @@ function render(){
   $('#browse').hidden=view==='stats';$('#stats').hidden=view!=='stats';
   if(view==='stats'){stats();return}
   $('#q').placeholder=view==='tv'?L('Search a series to add'):L('Search a movie to add (Polish or English title)');
-  const inTab=movies.filter(m=>m.list===tab&&T(m));
-  $('#cw').textContent=movies.filter(m=>m.list==='watch'&&T(m)).length;
+  const inTab=movies.filter(m=>(m.list===tab||(tab==='watch'&&m.again))&&T(m));
+  $('#cw').textContent=movies.filter(m=>(m.list==='watch'||m.again)&&T(m)).length;
   $('#cr').textContent=movies.filter(m=>m.list==='rec'&&T(m)).length;
   $('#cs').textContent=movies.filter(m=>m.list==='seen'&&T(m)).length;
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
@@ -351,8 +372,10 @@ function render(){
   V.sort(s[$('#fs').value]);
   shown=V.map(m=>String(m.id));canDrag=owner&&$('#fs').value==='manual'&&!genre&&!q&&!from&&!to&&!min;
   fresh=new Set(booted?V.filter(m=>!known.has(m.id)).map(m=>m.id):[]);movies.forEach(m=>known.add(m.id));
-  $('#list').className=layout==='grid'?'grid':'';document.querySelectorAll('.lay').forEach(b=>b.classList.toggle('on',b.dataset.lay===layout));
+  $('#list').className=layout==='grid'?'grid':'';$('#hint').textContent=canDrag?L('Drag titles to reorder (or use ↑ ↓)'):'';document.querySelectorAll('.lay').forEach(b=>b.classList.toggle('on',b.dataset.lay===layout));
+  const before=new Map([...document.querySelectorAll('#list .row')].map(e=>[e.dataset.id,e.getBoundingClientRect()]));
   $('#list').innerHTML=V.length?V.map(row).join(''):`<p class="empty">${inTab.length?L('No movies match these filters.'):!owner?L('Nothing on this list yet.'):tab==='watch'?L('Your watchlist is empty. Search above to add a movie.'):L('Nothing here yet. Mark a watched movie to recommend it.')}</p>`;
+  if(booted&&!matchMedia('(prefers-reduced-motion:reduce)').matches)flip(before);
 }
 
 function addMovie(m,list){
@@ -385,7 +408,8 @@ document.addEventListener('click',e=>{
   else if(b.dataset.add){b.disabled=true;b.textContent=L('Adding…');build(found[b.dataset.add].tmdbId,view).then(m=>{addMovie(m,b.dataset.list);b.textContent=L('Added ✓')}).catch(e=>{b.textContent=L('Failed');alert(e.message)})}
   else if(b.dataset.act){
     const id=b.closest('.row').dataset.id,m=movies.find(x=>String(x.id)===id);
-    if(b.dataset.act==='to'){m.list=b.dataset.to;save()}
+    if(b.dataset.act==='to'){if(m.list==='watch'&&b.dataset.to!=='watch')confetti(b,150);m.list=b.dataset.to;save()}
+    if(b.dataset.act==='again'){if(m.again){delete m.again;confetti(b,150)}else{m.again=true;if(m.type==='tv')m.w=[]}save()}
     if(b.dataset.act==='eps'){openEps.has(m.id)?openEps.delete(m.id):openEps.add(m.id);render()}
     if(b.dataset.act==='ep')tick(m,[b.dataset.k],b);
     if(b.dataset.act==='all'){const x=m.seasons.find(q=>q.n==b.dataset.s);tick(m,Array.from({length:x.eps},(_,i)=>x.n+'x'+(i+1)),b)}
@@ -393,6 +417,7 @@ document.addEventListener('click',e=>{
     if(b.dataset.act==='del'&&confirm(L('Remove from your lists?')+'\n'+m.title)){movies=movies.filter(x=>x!==m);save()}
     if(b.dataset.act==='fw'){const v=prompt(L('Filmweb mark (e.g. 7.9). Leave empty to clear.')+'\n'+m.title,m.filmweb||'');if(v!==null){m.filmweb=v.trim();save()}}
   }
+  else if(b.classList.contains('rank')){const x=b.nextElementSibling;x.hidden=!x.hidden}
   else if(b.hasAttribute('data-close'))b.closest('dialog').close();
 });
 
@@ -430,7 +455,7 @@ $('#lang').onchange=e=>{lang=e.target.value;store.set('lang',lang);i18n();render
 $('#pdfBtn').onclick=pdf;
 let drag='';
 $('#list').addEventListener('dragstart',e=>{const r=e.target.closest('.row');if(!r||!canDrag)return;drag=r.dataset.id;r.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',drag)});
-$('#list').addEventListener('dragover',e=>{if(drag)e.preventDefault()});
+$('#list').addEventListener('dragover',e=>{if(!drag)return;e.preventDefault();const r=e.target.closest('.row');document.querySelectorAll('.row.over').forEach(x=>x!==r&&x.classList.remove('over'));if(r&&r.dataset.id!==drag)r.classList.add('over')});
 $('#list').addEventListener('drop',e=>{const r=e.target.closest('.row');if(!drag||!r)return;e.preventDefault();place(drag,r.dataset.id,shown.indexOf(drag)<shown.indexOf(r.dataset.id));drag=''});
 $('#list').addEventListener('dragend',()=>{drag='';render()});
 i18n();
