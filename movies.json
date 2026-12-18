@@ -1,6 +1,34 @@
 [
  {
   "filmweb": "",
+  "tmdbId": 36095,
+  "type": "movie",
+  "title": "Kuracja",
+  "year": 1997,
+  "genres": [
+   "Horror",
+   "Tajemnica",
+   "Kryminał"
+  ],
+  "desc": "Cure to historia detektywa Takabe (Koji Yakusho), który zajmuje się serią brutalnych morderstw popełnianych przez zupełnie przypadkowe, niezwiązane ze sobą osoby, a których metody w niewyjaśniony sposób pozostają identyczne. Takabe wpada na trop Miamiya - studenta medycyny cierpiącego na amnezję, który zdaje się mieć związek z wszystkimi podejrzanymi. Zajmował się on badaniem osobowości i teorii XVIII wiecznego okultysty - Mesmera. Czy ma to jakikolwiek związek z popełnianymi zbrodniami?",
+  "poster": "https://image.tmdb.org/t/p/w185/2KR0IDLxBIW3nQfS69o63BLeRWJ.jpg",
+  "tmdb": 7.621,
+  "cast": [
+   "Koji Yakusho",
+   "萩原聖人",
+   "うじきつよし",
+   "Anna Nakagawa",
+   "螢雪次朗"
+  ],
+  "directors": [
+   "黒沢清"
+  ],
+  "id": "1797597477997f8vy",
+  "list": "rec",
+  "added": 1797597477997
+ },
+ {
+  "filmweb": "",
   "tmdbId": 198663,
   "type": "movie",
   "title": "Więzień labiryntu",
