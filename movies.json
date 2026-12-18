@@ -1,6 +1,34 @@
 [
  {
   "filmweb": "",
+  "tmdbId": 1858,
+  "type": "movie",
+  "title": "Transformers",
+  "year": 2007,
+  "genres": [
+   "Przygodowy",
+   "Sci-Fi",
+   "Akcja"
+  ],
+  "desc": "Sam Witwicky jest zwykłym licealistą, mającym swoje życie i problemy. Nie ma jednak pojęcia, jak bardzo się odmieni jego życie, gdy pewnego dnia zakupi starego Chevroleta Camaro. Pewnej nocy Sam odkrywa, że jego samochód tak naprawdę jest supernowoczesnym, zmiennokształtnym robotem, zaś na Ziemię przebywają Transformery – pochodzące z planety Cybertron żywe maszyny, które są w trakcie wojny domowej. Dwie frakcje tej niezwykłej rasy, Autoboty i Decepticony, szukają zaginionego przed wiekami źródła mocy o niezgłębionych możliwościach - Wszechiskry zwanej też \"Kością\". Transformery wierzą, że ci, którzy ją zdobędą, będą mogli wygrać wojnę, zaś kluczem do odnalezienia artefaktu jest przedmiot znajdujący się od pokoleń w posiadaniu rodziny Sama. Rozpoczyna się nowy etap wojny Transformerów, w którym Ziemia stała się polem bitwy, na którym nigdy nie wiadomo, gdzie czai się wróg...",
+  "poster": "https://image.tmdb.org/t/p/w185/3qDIoKQMW8usA0VHsNTuKHxwNuK.jpg",
+  "tmdb": 6.856,
+  "cast": [
+   "Shia LaBeouf",
+   "Megan Fox",
+   "Mark Ryan",
+   "Peter Cullen",
+   "Hugo Weaving"
+  ],
+  "directors": [
+   "Michael Bay"
+  ],
+  "id": "1797596582879y2kg",
+  "list": "seen",
+  "added": 1797596582879
+ },
+ {
+  "filmweb": "",
   "type": "tv",
   "tmdbId": 42699,
   "title": "Dekalog",
