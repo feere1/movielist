@@ -1,6 +1,33 @@
 [
  {
   "filmweb": "",
+  "tmdbId": 2671,
+  "type": "movie",
+  "title": "The Ring - Krąg",
+  "year": 1998,
+  "genres": [
+   "Horror",
+   "Thriller"
+  ],
+  "desc": "Reiko bada sprawę tajemniczej kasety wideo, po obejrzeniu której umiera się w ciągu tygodnia.",
+  "poster": "https://image.tmdb.org/t/p/w185/6KWX8jRZHtfXLGGViKAcUW41ZXs.jpg",
+  "tmdb": 7.1,
+  "cast": [
+   "Nanako Matsushima",
+   "Hiroyuki Sanada",
+   "Rikiya Ôtaka",
+   "Miki Nakatani",
+   "竹内結子"
+  ],
+  "directors": [
+   "Hideo Nakata"
+  ],
+  "id": "1797597564057vs65",
+  "list": "rec",
+  "added": 1797597564057
+ },
+ {
+  "filmweb": "",
   "tmdbId": 36095,
   "type": "movie",
   "title": "Kuracja",
