@@ -1,6 +1,35 @@
 [
  {
   "filmweb": "",
+  "tmdbId": 198663,
+  "type": "movie",
+  "title": "Więzień labiryntu",
+  "year": 2014,
+  "genres": [
+   "Akcja",
+   "Tajemnica",
+   "Sci-Fi",
+   "Thriller"
+  ],
+  "desc": "Thriller science fiction, którego akcja toczy się w świecie dotkniętym wielkim kataklizmem. Thomas (Dylan O'Brien) budzi się w windzie, która powoli jedzie w górę. Kiedy w końcu się zatrzymuje i otwierają właz, dowiaduje się, że trafił do Strefy zamieszkałej przez Streferów. To ogromna polana ogrodzona wysokim, betonowym murem. Chłopak niczego nie pamięta – kim jest, skąd pochodzi, jak się tam znalazł. Nie wie, kim są jego rodzice i jak ma na imię.",
+  "poster": "https://image.tmdb.org/t/p/w185/wtX28KahKyNcLddLZhDGiHylcKy.jpg",
+  "tmdb": 7.187,
+  "cast": [
+   "Dylan O'Brien",
+   "Kaya Scodelario",
+   "Thomas Brodie-Sangster",
+   "Ki Hong Lee",
+   "Will Poulter"
+  ],
+  "directors": [
+   "Wes Ball"
+  ],
+  "id": "179759740150694ho",
+  "list": "rec",
+  "added": 1797597401506
+ },
+ {
+  "filmweb": "",
   "tmdbId": 98631,
   "type": "movie",
   "title": "ヒミズ",
