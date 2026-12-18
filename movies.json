@@ -1,6 +1,33 @@
 [
  {
   "filmweb": "",
+  "tmdbId": 598,
+  "type": "movie",
+  "title": "Miasto Boga",
+  "year": 2002,
+  "genres": [
+   "Dramat",
+   "Kryminał"
+  ],
+  "desc": "Rakietę ma 10 lat. Jego brat, noszący ksywkę Kaczor, należy do bandy o osobliwej nazwie Trio Czułość. Przez jakiś czas trio rządzi osiedlem, budząc podziw młodszych dzieciaków. O dorównaniu im marzy zwłaszcza Kostka, najbliższy przyjaciel Bene. Podsuwa on bandzie pomysł napadu na dom schadzek. W czasie akcji Kostka zabija wszystkich okradzionych wcześniej klientów domu. Następnie zabija Kaczora - dotychczasowego przywódcę i przejmuje władzę w Mieście Boga. Przybiera imię Mały Ze.",
+  "poster": "https://image.tmdb.org/t/p/w185/19HfNrUgf0Qe7NG7NZOEFEE8z9q.jpg",
+  "tmdb": 8.4,
+  "cast": [
+   "Alexandre Rodrigues",
+   "Leandro Firmino",
+   "Phellipe Haagensen",
+   "Douglas Silva",
+   "Jonathan Haagensen"
+  ],
+  "directors": [
+   "Fernando Meirelles"
+  ],
+  "id": "1797597026892vp2l",
+  "list": "rec",
+  "added": 1797597026892
+ },
+ {
+  "filmweb": "",
   "tmdbId": 38356,
   "type": "movie",
   "title": "Transformers: Po ciemnej stronie Księżyca",
