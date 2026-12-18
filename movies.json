@@ -143,32 +143,6 @@
  {
   "filmweb": "",
   "type": "movie",
-  "tmdbId": 416906,
-  "title": "Gra pozorów",
-  "year": 2016,
-  "genres": [
-   "Dramat"
-  ],
-  "desc": "Aby naprawić swój związek, Anna i Juhan wyjeżdżają do szklanej willi nad morzem, wynajętej im przez świetnie sytuowanych znajomych. Na miejscu bohaterowie są świadkami wypadku na skalistym wybrzeżu. Udzielają pomocy i schronienia rannej kobiecie oraz jej mężowi. Szybko się okazuje, że obie pary mają ze sobą zaskakująco wiele wspólnego. Goście sądzą, że dom należy do Anny i Juhana, a oni nie wyprowadzają ich z błędu. Wchodzą w nowe role i rozpoczynają z obcymi grę prowadzącą do destrukcji...",
-  "poster": "https://image.tmdb.org/t/p/w185/aWFFZVF5J2ZzcRCz0ZAdd3JbgLo.jpg",
-  "tmdb": 5.45,
-  "cast": [
-   "Mirtel Pohla",
-   "Priit Võigemast",
-   "Mari Abel",
-   "Meelis Rämmeld",
-   "Andres Lepik"
-  ],
-  "directors": [
-   "Vallo Toomla"
-  ],
-  "id": "1797545886289vfi8",
-  "list": "watch",
-  "added": 1797545886289
- },
- {
-  "filmweb": "",
-  "type": "movie",
   "tmdbId": 3175,
   "title": "Barry Lyndon",
   "year": 1975,
