@@ -4993,5 +4993,574 @@
   "id": "1797594480990-36",
   "list": "watch",
   "added": 1797594480954
+ },
+ {
+  "tmdbId": 73107,
+  "type": "tv",
+  "title": "Barry",
+  "year": 2018,
+  "genres": [
+   "Komedia",
+   "Kryminał",
+   "Dramat"
+  ],
+  "desc": "Były żołnierz, obecnie tani zabójca do wynajęcia, dostaje zlecenie w Los Angeles. Ku swemu zaskoczeniu odnajduje tam lek na samotność pod postacią grupy teatralnej.",
+  "poster": "https://image.tmdb.org/t/p/w185/j1XpwD11f0BAEI7pX6UdMhUVX2F.jpg",
+  "tmdb": 7.912,
+  "cast": [
+   "Bill Hader",
+   "Sarah Goldberg",
+   "Anthony Carrigan",
+   "Henry Winkler",
+   "Stephen Root"
+  ],
+  "directors": [
+   "Alec Berg",
+   "Bill Hader"
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 8
+   },
+   {
+    "n": 2,
+    "eps": 8
+   },
+   {
+    "n": 3,
+    "eps": 8
+   },
+   {
+    "n": 4,
+    "eps": 8
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-0",
+  "list": "watch",
+  "added": 1797594629462
+ },
+ {
+  "tmdbId": 4267,
+  "type": "tv",
+  "title": "Królestwo",
+  "year": 1994,
+  "genres": [
+   "Komedia",
+   "Dramat",
+   "Tajemnica"
+  ],
+  "desc": "Tragikomedia satyryczna, łącząca formułę horroru i dramatu obyczajowego. Historia opowiadana jest w konwencji realistycznego serialu medycznego. Akcja rozgrywa się w kopenhaskim szpitalu, w którym kierownik wydziału neurochirurgicznego Helmer przeciwstawia się pobytowi starszej kobiety - Drusse (Kristen Rolffes). Pacjentka ta posiada zdolności parapsychologiczne, słyszy płacz dziecka, kontaktuje się ze zmarłymi.",
+  "poster": "https://image.tmdb.org/t/p/w185/2pAABi9erc7c2hT9cKrnxo4rDZH.jpg",
+  "tmdb": 7.658,
+  "cast": [
+   "Søren Pilmark",
+   "Ghita Nørby",
+   "Birgitte Raaberg",
+   "Peter Mygind",
+   "Solbjørg Højfeldt"
+  ],
+  "directors": [
+   "Lars von Trier"
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 4
+   },
+   {
+    "n": 2,
+    "eps": 4
+   },
+   {
+    "n": 3,
+    "eps": 5
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-1",
+  "list": "watch",
+  "added": 1797594629461
+ },
+ {
+  "tmdbId": 71694,
+  "type": "tv",
+  "title": "Snowfall",
+  "year": 2017,
+  "genres": [
+   "Dramat",
+   "Kryminał"
+  ],
+  "desc": "Lata 80 w południowo-centralnym Los Angeles. Narkotykowa epidemia, która nastąpiła po aferze Iran-Contras miała ogromny wpływ na kulturę i w mgnieniu oka zamieniła afroamerykańskie przedmieścia w ulice pełne przemocy.",
+  "poster": "https://image.tmdb.org/t/p/w185/y7ntzl7msiaS6o7dvDbNG7XFYcR.jpg",
+  "tmdb": 8.395,
+  "cast": [
+   "Damson Idris",
+   "Carter Hudson",
+   "Sergio Peris-Mencheta",
+   "Michael Hyatt",
+   "Amin Joseph"
+  ],
+  "directors": [
+   "Eric Amadio",
+   "Dave Andron",
+   "John Singleton"
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 10
+   },
+   {
+    "n": 2,
+    "eps": 10
+   },
+   {
+    "n": 3,
+    "eps": 10
+   },
+   {
+    "n": 4,
+    "eps": 10
+   },
+   {
+    "n": 5,
+    "eps": 10
+   },
+   {
+    "n": 6,
+    "eps": 10
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-2",
+  "list": "watch",
+  "added": 1797594629460
+ },
+ {
+  "tmdbId": 293708,
+  "type": "tv",
+  "title": "Shifty",
+  "year": 2025,
+  "genres": [
+   "Dokumentalny"
+  ],
+  "desc": "",
+  "poster": "https://image.tmdb.org/t/p/w185/e9gPFdLuXEt0LKefg5qWROQhdOn.jpg",
+  "tmdb": 7.3,
+  "cast": [],
+  "directors": [
+   "Adam Curtis"
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 5
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-3",
+  "list": "watch",
+  "added": 1797594629459
+ },
+ {
+  "tmdbId": 210992,
+  "type": "tv",
+  "title": "Russia 1985-1999: TraumaZone",
+  "year": 2022,
+  "genres": [
+   "Dokumentalny",
+   "War & Politics"
+  ],
+  "desc": "",
+  "poster": "https://image.tmdb.org/t/p/w185/mW0lSHk0TW4eiLgzQpiSvR9kS78.jpg",
+  "tmdb": 8.545,
+  "cast": [
+   "Михаил Горбачёв",
+   "Борис Ельцин",
+   "Władimir Putin"
+  ],
+  "directors": [
+   "Adam Curtis"
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 7
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-4",
+  "list": "watch",
+  "added": 1797594629458
+ },
+ {
+  "tmdbId": 46648,
+  "type": "tv",
+  "title": "Detektyw",
+  "year": 2014,
+  "genres": [
+   "Dramat",
+   "Tajemnica"
+  ],
+  "desc": "Serialowa antologia, w której każda historia przedstawia zawiłe zagadki kryminalne, skorumpowaną władzę oraz psychologiczne problemy stróży prawa.",
+  "poster": "https://image.tmdb.org/t/p/w185/gjllCbLghhhMTGapz3eQ7aFFQvI.jpg",
+  "tmdb": 8.299,
+  "cast": [
+   "Jodie Foster",
+   "Kali Reis",
+   "Fiona Shaw",
+   "Finn Bennett",
+   "Isabella Star LaBlanc"
+  ],
+  "directors": [
+   "Nic Pizzolatto",
+   "Issa López"
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 8
+   },
+   {
+    "n": 2,
+    "eps": 8
+   },
+   {
+    "n": 3,
+    "eps": 8
+   },
+   {
+    "n": 4,
+    "eps": 6
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-5",
+  "list": "watch",
+  "added": 1797594629457
+ },
+ {
+  "tmdbId": 61014,
+  "type": "tv",
+  "title": "The Knick",
+  "year": 2014,
+  "genres": [
+   "Dramat"
+  ],
+  "desc": "Akcja serialu osadzona jest w Nowym Jorku, w szpitalu Knickerbocker, w pierwszych latach XX wieku, gdy nie istniały antybiotyki, a umieralność pacjentów była zatrważająco wysoka. Dr John Thackery wprowadza własne, pionierskie rozwiązania medyczne, jednocześnie zmagając się z uzależnieniem od kokainy. Thackery stoi na czele młodego, odważnego zespołu, w skład którego wchodzą jego protegowany Everett Gallinger, młody Bertie Chickering Jr. oraz Algernon Edwards – obiecujący chirurg z Europy, który wbrew woli Thackery’ego zostaje włączony do zespołu. Galerię charakterystycznych postaci serialu uzupełniają Cornelia Robertson, córka dobroczyńcy szpitala; gburowaty kierowca ambulansu Tom Cleary; Lucy Elkins, nowa twarz w zespole pielęgniarek; szemrany zarządca szpitala Herman Barrow, oraz siostra Harriet, pielęgniarka, która nie obawia się mówić, co myśli.",
+  "poster": "https://image.tmdb.org/t/p/w185/oeEqDSIVOi6q0GcZj8L9Q6G7fGC.jpg",
+  "tmdb": 7.852,
+  "cast": [
+   "Clive Owen",
+   "Charles Aitken",
+   "André Holland",
+   "Jeremy Bobb",
+   "Juliet Rylance"
+  ],
+  "directors": [
+   "Jack Amiel",
+   "Michael Begler"
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 10
+   },
+   {
+    "n": 2,
+    "eps": 10
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-6",
+  "list": "watch",
+  "added": 1797594629456
+ },
+ {
+  "tmdbId": 94028,
+  "type": "tv",
+  "title": "Ripley",
+  "year": 2024,
+  "genres": [
+   "Dramat"
+  ],
+  "desc": "Oszust podejmuje niezwykłą pracę we Włoszech i dostaje się do świata bogactwa i przywilejów. Jednak aby w nim pozostać, musi utkać misterną sieć kłamstw.",
+  "poster": "https://image.tmdb.org/t/p/w185/rpSo8z9alultGVTqQ3dkLEyU8xx.jpg",
+  "tmdb": 7.881,
+  "cast": [
+   "Andrew Scott",
+   "Dakota Fanning",
+   "Johnny Flynn"
+  ],
+  "directors": [
+   "Steven Zaillian"
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 8
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-7",
+  "list": "watch",
+  "added": 1797594629455
+ },
+ {
+  "tmdbId": 60622,
+  "type": "tv",
+  "title": "Fargo",
+  "year": 2014,
+  "genres": [
+   "Kryminał",
+   "Dramat"
+  ],
+  "desc": "Kultowe kroniki zagmatwanych oszustw, intryg i morderstw w zamarzniętej Minnesocie i jej okolicach. Wszystkie te opowieści w tajemniczy sposób zmierzając w tę czy inną stronę prowdzą ostatecznie do Fargo w Północnej Dakocie.",
+  "poster": "https://image.tmdb.org/t/p/w185/a3VW6khsyUVKrG0GBCWFG3NzWPX.jpg",
+  "tmdb": 8.3,
+  "cast": [
+   "Juno Temple",
+   "Jennifer Jason Leigh",
+   "David Rysdahl",
+   "Joe Keery",
+   "Lamorne Morris"
+  ],
+  "directors": [
+   "Noah Hawley"
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 10
+   },
+   {
+    "n": 2,
+    "eps": 10
+   },
+   {
+    "n": 3,
+    "eps": 10
+   },
+   {
+    "n": 4,
+    "eps": 11
+   },
+   {
+    "n": 5,
+    "eps": 10
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-8",
+  "list": "watch",
+  "added": 1797594629454
+ },
+ {
+  "tmdbId": 39852,
+  "type": "tv",
+  "title": "Grzesznica",
+  "year": 2017,
+  "genres": [
+   "Kryminał",
+   "Dramat"
+  ],
+  "desc": "Pewnego dnia podczas spaceru młoda kobieta zadaje śmiertelny cios przypadkowo spotkanemu mężczyźnie. Bohaterka nie ma pojęcia, co skłoniło ją do popełnienia zbrodni. Śledztwo w tej sprawie odsłoni ponure tajemnice z jej przeszłości.",
+  "poster": "https://image.tmdb.org/t/p/w185/rmibFGdqOe0kKKhPls0jVOdZCWw.jpg",
+  "tmdb": 7.47,
+  "cast": [
+   "Bill Pullman",
+   "Frances Fisher",
+   "Alice Kremelberg",
+   "Neal Huff",
+   "Cindy Cheung"
+  ],
+  "directors": [
+   "Derek Simonds"
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 8
+   },
+   {
+    "n": 2,
+    "eps": 8
+   },
+   {
+    "n": 3,
+    "eps": 8
+   },
+   {
+    "n": 4,
+    "eps": 8
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-9",
+  "list": "watch",
+  "added": 1797594629453
+ },
+ {
+  "tmdbId": 66292,
+  "type": "tv",
+  "title": "Wielkie kłamstewka",
+  "year": 2017,
+  "genres": [
+   "Dramat"
+  ],
+  "desc": "W spokojnym, nadmorskim miasteczku Monterey w stanie Kalifornia pozornie dzieje się niewiele. Zaślepione miłością matki, osiągający sukcesy zawodowe mężowie, urocze dzieci, piękne domy.",
+  "poster": "https://image.tmdb.org/t/p/w185/sNLc2vHo5rzDTyueAUK45rzJ4A6.jpg",
+  "tmdb": 7.861,
+  "cast": [
+   "Reese Witherspoon",
+   "Nicole Kidman",
+   "Shailene Woodley",
+   "Laura Dern",
+   "Zoë Kravitz"
+  ],
+  "directors": [
+   "David E. Kelley"
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 7
+   },
+   {
+    "n": 2,
+    "eps": 7
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-10",
+  "list": "watch",
+  "added": 1797594629452
+ },
+ {
+  "tmdbId": 84661,
+  "type": "tv",
+  "title": "Outsider",
+  "year": 2020,
+  "genres": [
+   "Dramat",
+   "Tajemnica",
+   "Kryminał"
+  ],
+  "desc": "Błyskotliwy detektyw prowadzi śledztwo w sprawie makabrycznego morderstwa chłopca oraz tajemniczych okoliczności tej nietypowej sprawy.",
+  "poster": "https://image.tmdb.org/t/p/w185/aMiPwPQjQI1EZN3xP2V0sSU37dc.jpg",
+  "tmdb": 7.364,
+  "cast": [
+   "Ben Mendelsohn",
+   "Bill Camp",
+   "Jeremy Bobb",
+   "Julianne Nicholson",
+   "Marc Menchaca"
+  ],
+  "directors": [
+   "Richard Price"
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 10
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-11",
+  "list": "watch",
+  "added": 1797594629451
+ },
+ {
+  "tmdbId": 122066,
+  "type": "tv",
+  "title": "Zepsuta krew",
+  "year": 2022,
+  "genres": [
+   "Dramat"
+  ],
+  "desc": "Pieniądze, miłość, konflikt i kłamstwa. Elizabeth Meriwether prezentuje „Zepsutą krew”: historię Elizabeth Holmes (Amanda Seyfried) i firmy Theranos, czyli opowieść o tym, jak wielkie ryzyko można podjąć – i jak wiele stracić – przez ambicję i sławę. Jak to się stało, że najmłodsza na świecie miliarderka, która do wszystkiego doszła sama, nagle wszystko zaprzepaściła?",
+  "poster": "https://image.tmdb.org/t/p/w185/qrt03iFFBhPrYdTN3MrGg82R44O.jpg",
+  "tmdb": 7.394,
+  "cast": [
+   "Amanda Seyfried",
+   "Naveen Andrews"
+  ],
+  "directors": [
+   "Elizabeth Meriwether"
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 8
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-12",
+  "list": "watch",
+  "added": 1797594629450
+ },
+ {
+  "tmdbId": 1405,
+  "type": "tv",
+  "title": "Dexter",
+  "year": 2006,
+  "genres": [
+   "Kryminał",
+   "Dramat",
+   "Tajemnica"
+  ],
+  "desc": "Dexter prowadzi podwójne życie. Za dnia jest cenionym specjalistą ds. krwi w departamencie policji, a nocą zabija złoczyńców, którzy wymykają się organom sprawiedliwości. ",
+  "poster": "https://image.tmdb.org/t/p/w185/i8ORB1biusVy703lGxUi5Rle6zA.jpg",
+  "tmdb": 8.248,
+  "cast": [
+   "Michael C. Hall",
+   "Jennifer Carpenter",
+   "Geoff Pierson",
+   "David Zayas",
+   "James Remar"
+  ],
+  "directors": [
+   "James Manos Jr."
+  ],
+  "seasons": [
+   {
+    "n": 1,
+    "eps": 12
+   },
+   {
+    "n": 2,
+    "eps": 12
+   },
+   {
+    "n": 3,
+    "eps": 12
+   },
+   {
+    "n": 4,
+    "eps": 12
+   },
+   {
+    "n": 5,
+    "eps": 12
+   },
+   {
+    "n": 6,
+    "eps": 12
+   },
+   {
+    "n": 7,
+    "eps": 12
+   },
+   {
+    "n": 8,
+    "eps": 12
+   }
+  ],
+  "filmweb": "",
+  "id": "1797594629462-13",
+  "list": "watch",
+  "added": 1797594629449
  }
 ]
