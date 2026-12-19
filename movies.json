@@ -1,6 +1,33 @@
 [
  {
   "filmweb": "",
+  "tmdbId": 764,
+  "type": "movie",
+  "title": "Martwe zło",
+  "year": 1983,
+  "genres": [
+   "Horror"
+  ],
+  "desc": "Do opuszczonego domku w górach przybywa na weekend piątka studentów. Na miejscu znajdują \"Necronomicon\" - legendarną księgę zmarłych i nagraną na taśmę inwokację przywołującą demony. Ku swemu nieszczęściu odsłuchują ją i w rezultacie noc w lesie będzie dla wielu ostatnią w ich życiu.",
+  "poster": "https://image.tmdb.org/t/p/w185/heArjGvcPi9Wp3Y2gwF9boPcLQp.jpg",
+  "tmdb": 7.258,
+  "cast": [
+   "Bruce Campbell",
+   "Ellen Sandweiss",
+   "Richard DeManincor",
+   "Betsy Baker",
+   "Theresa Tilly"
+  ],
+  "directors": [
+   "Sam Raimi"
+  ],
+  "runtime": 85,
+  "id": "1797642655411pgtu",
+  "list": "watch",
+  "added": 1797642655411
+ },
+ {
+  "filmweb": "",
   "tmdbId": 29933,
   "type": "movie",
   "title": "Kanał",
