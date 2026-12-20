@@ -2475,35 +2475,6 @@
   "runtime": 167
  },
  {
-  "tmdbId": 921,
-  "type": "movie",
-  "title": "Człowiek ringu",
-  "year": 2005,
-  "genres": [
-   "Romans",
-   "Dramat",
-   "Historyczny"
-  ],
-  "desc": "Jest to opowieść zainspirowana losami legendarnego sportowca Jima Braddocka - boksera, który porzucił ring, by pomóc swej rodzinie podczas Wielkiego Kryzysu. Gdy znów otrzymał szansę uczestniczenia w walce, niespodziewanie wygrał z jednym z najlepszych bokserów tamtych czasów Maksem Baerem, który na ringu zabił dwóch mężczyzn. Braddock pokonał go w 1935 roku.",
-  "poster": "https://image.tmdb.org/t/p/w185/hurKMKEk365RTEHo01uQhPuIKw0.jpg",
-  "tmdb": 7.589,
-  "cast": [
-   "Russell Crowe",
-   "Renée Zellweger",
-   "Paul Giamatti",
-   "Craig Bierko",
-   "Paddy Considine"
-  ],
-  "directors": [
-   "Ron Howard"
-  ],
-  "filmweb": "",
-  "id": "1797544703778-45",
-  "list": "rec",
-  "added": 1797544703733,
-  "runtime": 144
- },
- {
   "tmdbId": 153,
   "type": "movie",
   "title": "Między Słowami",
