@@ -3407,33 +3407,6 @@
   "runtime": 112
  },
  {
-  "tmdbId": 28794,
-  "type": "movie",
-  "title": "Dom przy cmentarzu",
-  "year": 1981,
-  "genres": [
-   "Horror"
-  ],
-  "desc": "Prof. Norman Boyle wraz z żoną i synkiem przeprowadza się z Nowego Jorku do starego domu w New Whitby pod Bostonem, celem kontynuowania badań naukowych po jego poprzedniku prof. Petersonie, zmarłym tragicznie w niejasnych okolicznościach. Wkrótce po przeprowadzce, w domu zaczynają się dziać dziwne rzeczy. Okazuje się, że dom kryje w sobie ponurą tajemnicę, a w piwnicy mieszka tajemniczy locator...",
-  "poster": "https://image.tmdb.org/t/p/w185/9TTFGv6disSNhEXerhI3TYMCNXw.jpg",
-  "tmdb": 6.309,
-  "cast": [
-   "Catriona MacColl",
-   "Paolo Malco",
-   "Ania Pieroni",
-   "Giovanni Frezza",
-   "Silvia Collatina"
-  ],
-  "directors": [
-   "Lucio Fulci"
-  ],
-  "filmweb": "",
-  "id": "1797544703778-81",
-  "list": "rec",
-  "added": 1797544703697,
-  "runtime": 87
- },
- {
   "tmdbId": 325348,
   "type": "movie",
   "title": "Hardcore Henry",
