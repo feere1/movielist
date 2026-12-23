@@ -1,6 +1,34 @@
 [
  {
   "filmweb": "",
+  "tmdbId": 9538,
+  "type": "movie",
+  "title": "Skanerzy",
+  "year": 1981,
+  "genres": [
+   "Sci-Fi",
+   "Horror"
+  ],
+  "desc": "Cameron Vale (Stephen Lack), żyjący w samotności i bez miejsca do życia zostaje znaleziony i zabrany przez tajnych agentów. Pod opieką doktora Paula Rutha (Patrick McGoohan) dowiaduje się, że jest jednym ze \"scannerów\". \"Telepaci\" są rzadką odmianą mutantów, posiadającą moce metapsychiczne. Cameron zostaje w używaniu tych zdolności wytrenowany, by przeniknąć do podziemia scannerów stworzonego przez maniakalnego Darryla Revoka (Michael Ironside).  [opis dystrybutora dvd]",
+  "poster": "https://image.tmdb.org/t/p/w185/VTqLdveNXxGsIAZL5I4RliTTt7.jpg",
+  "tmdb": 6.708,
+  "cast": [
+   "Stephen Lack",
+   "Jennifer O'Neill",
+   "Michael Ironside",
+   "Patrick McGoohan",
+   "Lawrence Dane"
+  ],
+  "directors": [
+   "David Cronenberg"
+  ],
+  "runtime": 103,
+  "id": "1798064474446ewxz",
+  "list": "watch",
+  "added": 1798064474446
+ },
+ {
+  "filmweb": "",
   "tmdbId": 764,
   "type": "movie",
   "title": "Martwe zło",
