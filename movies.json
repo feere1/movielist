@@ -1,6 +1,34 @@
 [
  {
   "filmweb": "",
+  "tmdbId": 335984,
+  "type": "movie",
+  "title": "Blade Runner 2049",
+  "year": 2017,
+  "genres": [
+   "Sci-Fi",
+   "Dramat"
+  ],
+  "desc": "Minęło 30 lat od wydarzeń przedstawionych w filmie \"Łowca androidów\" Ridleya Scotta. Wtedy w 2019 roku agent Rick Deckard ścigał w Los Angeles zbuntowane androidy z serii Nexus 6. Teraz w 2049 roku do akcji wkracza nowy Blade Runner, czyli łowca - oficer K . Niespodziewanie funkcjonariusz odkrywa spisek, który może zniszczyć pozostałości dawnego porządku i społeczeństwa. Żeby uratować i tak już zrujnowany świat, K musi poprosić o pomoc Deckarda. Problem w tym, że Rick ukrywa się od czasu, gdy w 2019 roku uciekł z Los Angeles...",
+  "poster": "https://image.tmdb.org/t/p/w185/g3YrbSqzRXVEM74AaY8rK5OqY9u.jpg",
+  "tmdb": 7.6,
+  "cast": [
+   "Ryan Gosling",
+   "Harrison Ford",
+   "Ana de Armas",
+   "Dave Bautista",
+   "Robin Wright"
+  ],
+  "directors": [
+   "Denis Villeneuve"
+  ],
+  "runtime": 164,
+  "id": "1798074030311fn6r",
+  "list": "rec",
+  "added": 1798074030311
+ },
+ {
+  "filmweb": "",
   "tmdbId": 9538,
   "type": "movie",
   "title": "Skanerzy",
